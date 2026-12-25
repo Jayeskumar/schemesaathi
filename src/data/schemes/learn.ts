@@ -99,21 +99,21 @@ export const learnSchemes = [
     government: 'central',
     headline: tx('₹12,000 a year for classes 9 to 12, after a state exam', 'மாநிலத் தேர்வுக்குப் பின் 9 முதல் 12 வகுப்புக்கு ஆண்டுக்கு ₹12,000'),
     summary: tx(
-      'A scholarship for students in government, aided, and local-body schools whose parental income is within ₹1.5 lakh, selected by an exam.',
-      'பெற்றோர் வருமானம் ₹1.5 இலட்சத்துக்குள் உள்ள, அரசு, உதவி பெறும், உள்ளாட்சிப் பள்ளி மாணவர்களுக்கு, ஒரு தேர்வு வழியாகத் தேர்ந்தெடுக்கப்படும் உதவித்தொகை.',
+      'A scholarship for students in government, aided, and local-body schools whose parental income is within ₹3.5 lakh a year, selected by an exam.',
+      'பெற்றோர் வருமானம் ஆண்டுக்கு ₹3.5 இலட்சத்துக்குள் உள்ள, அரசு, உதவி பெறும், உள்ளாட்சிப் பள்ளி மாணவர்களுக்கு, ஒரு தேர்வு வழியாகத் தேர்ந்தெடுக்கப்படும் உதவித்தொகை.',
     ),
     plain: tx(
-      'This is not automatic. Your child sits an exam in class 8. If selected, the scholarship for classes 9 to 12 is ₹12,000 a year on the Ministry’s Hindi scheme page. An older English page still says ₹6,000. Ask the head teacher which figure the state is paying this year.',
-      'இது தானாக வராது. உங்கள் பிள்ளை 8ஆம் வகுப்பில் ஒரு தேர்வு எழுதும். தேர்வானால் 9 முதல் 12 வகுப்பு உதவித்தொகை அமைச்சகத்தின் இந்தித் திட்டப் பக்கத்தில் ஆண்டுக்கு ₹12,000. பழைய ஆங்கிலப் பக்கம் இன்னும் ₹6,000 என்று சொல்கிறது. இந்த ஆண்டு மாநிலம் எந்தத் தொகையைத் தருகிறது என்று தலைமையாசிரியரிடம் கேளுங்கள்.',
+      'This is not automatic. Your child sits an exam in class 8. If selected, the scholarship is ₹12,000 a year (₹1,000 a month) for classes 9 to 12, as the Government of India’s myScheme page states. Ask the head teacher when this year’s exam is.',
+      'இது தானாக வராது. உங்கள் பிள்ளை 8ஆம் வகுப்பில் ஒரு தேர்வு எழுதும். தேர்வானால், இந்திய அரசின் myScheme பக்கம் சொல்வதுபோல், 9 முதல் 12 வகுப்பு வரை ஆண்டுக்கு ₹12,000 (மாதம் ₹1,000) உதவித்தொகை கிடைக்கும். இந்த ஆண்டுத் தேர்வு எப்போது என்று தலைமையாசிரியரிடம் கேளுங்கள்.',
     ),
     benefits: [
       tx(
-        'The Department of School Education’s Hindi page says the rate rose from ₹6,000 to ₹12,000 a year from 1 April 2017, for one lakh fresh scholarships.',
-        'பள்ளிக் கல்வித் துறையின் இந்திப் பக்கம், 1 ஏப்ரல் 2017 முதல் தொகை ஆண்டுக்கு ₹6,000லிருந்து ₹12,000 ஆக உயர்ந்தது என்றும், ஒரு இலட்சம் புதிய உதவித்தொகைகள் என்றும் சொல்கிறது.',
+        'The myScheme page lists 1,00,000 fresh scholarships every year at ₹12,000 a year (₹1,000 a month), starting in class 9 and continuing up to class 12.',
+        'myScheme பக்கம், ஆண்டுதோறும் 1,00,000 புதிய உதவித்தொகைகள், ஆண்டுக்கு ₹12,000 (மாதம் ₹1,000), 9ஆம் வகுப்பில் தொடங்கி 12ஆம் வகுப்பு வரை என்று சொல்கிறது.',
       ),
       tx(
-        'Parental income not above ₹1,50,000. The student studies in a government, aided, or local-body school and is chosen through the state exam.',
-        'பெற்றோர் வருமானம் ₹1,50,000க்கு மேல் இல்லை. மாணவர் அரசு, உதவி பெறும், அல்லது உள்ளாட்சிப் பள்ளியில் படிக்க வேண்டும். மாநிலத் தேர்வு வழியாகத் தேர்வாக வேண்டும்.',
+        'Parental income from all sources not above ₹3,50,000 a year. The student studies as a regular student in a government, aided, or local-body school, is chosen through the state exam, and needs at least 55% in class 8 (5% relaxation for SC and ST students).',
+        'எல்லா வழிகளிலும் சேர்த்துப் பெற்றோர் வருமானம் ஆண்டுக்கு ₹3,50,000க்கு மேல் இல்லை. மாணவர் அரசு, உதவி பெறும், அல்லது உள்ளாட்சிப் பள்ளியில் வழக்கமான மாணவராகப் படிக்க வேண்டும், மாநிலத் தேர்வு வழியாகத் தேர்வாக வேண்டும், 8ஆம் வகுப்பில் குறைந்தது 55% மதிப்பெண் பெற்றிருக்க வேண்டும் (பட்டியல் சாதி, பழங்குடி மாணவர்களுக்கு 5% தளர்வு).',
       ),
     ],
     documents: [...schoolDocs, docs.income],
@@ -122,15 +122,15 @@ export const learnSchemes = [
       'The class teacher or head teacher, before the state exam. Renewal later goes through the National Scholarship Portal.',
       'மாநிலத் தேர்வுக்கு முன் வகுப்பு ஆசிரியர் அல்லது தலைமையாசிரியர். பின்னர் புதுப்பிப்பு தேசிய உதவித்தொகை இணையதளம் வழியாக.',
     ),
-    sourceUrl: 'https://dsel.education.gov.in/hi/scheme/nmmss',
+    sourceUrl: 'https://www.myscheme.gov.in/schemes/nmmss',
     sourceLabel: tx(
-      'Department of School Education and Literacy, National Means-cum-Merit page (Hindi). The English ministry page is older and still shows ₹6,000.',
-      'பள்ளிக் கல்வி மற்றும் எழுத்தறிவுத் துறை, தேசிய வருமான-தகுதிப் பக்கம் (இந்தி). ஆங்கில அமைச்சகப் பக்கம் பழையது. அது இன்னும் ₹6,000ஐக் காட்டுகிறது.',
+      'myScheme (Government of India), National Means-cum-Merit Scholarship Scheme page',
+      'myScheme (இந்திய அரசு), தேசிய வருமான-தகுதி உதவித்தொகைத் திட்டப் பக்கம்',
     ),
-    certainty: 'partial',
-    uncertainty: tx(
-      'Because the two ministry pages disagree, treat ₹12,000 as the later published rate and confirm this year’s payment with the school.',
-      'இரண்டு அமைச்சகப் பக்கங்கள் வேறுபடுவதால் ₹12,000ஐப் பின்னர் வெளியிடப்பட்ட விகிதமாக எடுத்து, இந்த ஆண்டு செலுத்தும் தொகையைப் பள்ளியில் உறுதி செய்யுங்கள்.',
+    certainty: 'cited',
+    caution: tx(
+      'The state sets its own exam date and quota. Confirm this year’s exam with the school.',
+      'மாநிலமே தேர்வுத் தேதியையும் ஒதுக்கீட்டையும் தீர்மானிக்கிறது. இந்த ஆண்டுத் தேர்வைப் பள்ளியில் உறுதி செய்யுங்கள்.',
     ),
   }),
   scheme({

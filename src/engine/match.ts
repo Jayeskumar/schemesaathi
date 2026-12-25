@@ -504,7 +504,7 @@ export function matchSchemes(answers: Answers): MatchReport {
   }
 
   if (student === 'school-9-12') {
-    const nmmsFit = incomeFit(incomeBand, '1.2') === 'yes' ? 'possible' : incomeFit(incomeBand, '2.5');
+    const nmmsFit = incomeFit(incomeBand, '3.5');
     if (nmmsFit !== 'no') {
       add(
         bag,
@@ -513,8 +513,8 @@ export function matchSchemes(answers: Answers): MatchReport {
         [tx('The student is in classes 9 to 12.', 'மாணவர் 9 முதல் 12 வகுப்பில் உள்ளார்.')],
         [
           tx(
-            'Selection is by a state exam, usually from class 8. Parental income on the later ministry page is ₹1.5 lakh. The rupee rate disagrees across ministry pages, so ask the school.',
-            'தேர்வு ஒரு மாநிலத் தேர்வால், வழக்கமாக 8ஆம் வகுப்பிலிருந்து. பிந்தைய அமைச்சகப் பக்கத்தில் பெற்றோர் வருமானம் ₹1.5 இலட்சம். ரூபாய் விகிதம் அமைச்சகப் பக்கங்களுக்கிடையே வேறுபடுகிறது. பள்ளியில் கேளுங்கள்.',
+            'Selection is by a state exam in class 8, with at least 55% marks. The parental income limit on the myScheme page is ₹3.5 lakh a year.',
+            'தேர்வு 8ஆம் வகுப்பில் ஒரு மாநிலத் தேர்வால், குறைந்தது 55% மதிப்பெண்ணுடன். myScheme பக்கத்தில் பெற்றோர் வருமான வரம்பு ஆண்டுக்கு ₹3.5 இலட்சம்.',
           ),
         ],
       );

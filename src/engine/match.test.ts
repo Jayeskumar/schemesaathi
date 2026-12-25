@@ -81,6 +81,12 @@ describe('her daughter', () => {
     expect(report.notes.some((note) => note.en.includes('Pudhumai Penn'))).toBe(true);
   });
 
+  it('uses the ₹3.5 lakh NMMSS income limit: a maybe up to ₹8 lakh, out above it', () => {
+    expect(matchIds(matchSchemes({ ...selviDaughter, incomeBand: '120-250' }))).toContain('nmms');
+    expect(matchIds(matchSchemes({ ...selviDaughter, incomeBand: '250-800' }))).toContain('nmms');
+    expect(matchIds(matchSchemes({ ...selviDaughter, incomeBand: 'above-800' }))).not.toContain('nmms');
+  });
+
   it('matches Pudhumai Penn once she is in college, including with other scholarships', () => {
     const all = matchIds(matchSchemes(selviDaughterInCollege));
     expect(all).toContain('pudhumai-penn');
