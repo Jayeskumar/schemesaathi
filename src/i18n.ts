@@ -121,7 +121,10 @@ export const copy = {
   edit: tx('Change answers', 'பதில்களை மாற்று'),
   save: tx('Save on this phone', 'இந்தத் தொலைபேசியில் சேமி'),
   saved: tx('Saved on this phone', 'இந்தத் தொலைபேசியில் சேமிக்கப்பட்டது'),
-  signIn: tx('Sign in to keep it', 'வைத்திருக்க உள்நுழை'),
+  notSaved: tx(
+    'This phone could not save it. Storage may be full, or private browsing may be on.',
+    'இந்தத் தொலைபேசியில் சேமிக்க முடியவில்லை. சேமிப்பிடம் நிரம்பியிருக்கலாம், அல்லது தனிப்பட்ட உலாவல் இயக்கத்தில் இருக்கலாம்.',
+  ),
   simpler: tx('Simpler words', 'எளிய வார்த்தை'),
   hideSimpler: tx('Hide simpler words', 'எளிய வார்த்தையை மறை'),
   read: tx('Read aloud', 'படித்துக் காட்டு'),
@@ -141,12 +144,12 @@ export const copy = {
     'இந்தச் செயலியில் சேமித்த நகல் காட்டப்படுகிறது. பக்கம் ஏறிய பின் பிணையம் விழுந்தாலும் இது வேலை செய்யும்.',
   ),
   remoteBanner: tx(
-    'Some wording was updated from Amplify. The match rules still come from the tested copy in the app.',
-    'சில வரிகள் ஆம்ப்ளிஃபையிலிருந்து புதுப்பிக்கப்பட்டன. பொருத்த விதிகள் இன்னும் செயலியின் சோதிக்கப்பட்ட நகலிலிருந்து வருகின்றன.',
+    'Some wording was updated by the catalog editors. The match rules still come from the tested copy in the app.',
+    'சில வரிகளைப் பட்டியல் தொகுப்பாளர்கள் புதுப்பித்துள்ளனர். பொருத்த விதிகள் இன்னும் செயலியின் சோதிக்கப்பட்ட நகலிலிருந்தே வருகின்றன.',
   ),
   remoteError: tx(
-    'Amplify could not be reached. Showing the copy stored in this app.',
-    'ஆம்ப்ளிஃபையை அடைய முடியவில்லை. செயலியில் சேமித்த நகல் காட்டப்படுகிறது.',
+    'The online part could not be reached. Showing the copy stored in this app.',
+    'இணையப் பகுதியை அடைய முடியவில்லை. செயலியில் சேமித்த நகல் காட்டப்படுகிறது.',
   ),
   empty: tx(
     'Nothing matched these answers. Try “not sure” for income, or ask the village administrative officer.',
@@ -164,33 +167,63 @@ export const copy = {
   remove: tx('Remove', 'நீக்கு'),
   account: tx('Optional account', 'கட்டாயமில்லாத கணக்கு'),
   accountBody: tx(
-    'You can use every result without an account. An account keeps the same profile on another phone after you deploy Amplify.',
-    'கணக்கு இல்லாமல் ஒவ்வொரு முடிவையும் பயன்படுத்தலாம். ஆம்ப்ளிஃபையை நிறுவிய பின், ஒரு கணக்கு அதே சுயவிவரத்தை வேறு தொலைபேசியில் வைக்கும்.',
+    'Everything works without an account. An account keeps a copy of a profile, so you can open it on another phone.',
+    'கணக்கு இல்லாமலே எல்லாம் வேலை செய்யும். ஒரு கணக்கு சுயவிவரத்தின் நகலை வைத்திருக்கும்; அதை வேறு தொலைபேசியில் திறக்கலாம்.',
   ),
   accountOff: tx(
-    'Sign-in starts after the Amplify backend is deployed. Until then, saving stays on this phone.',
-    'ஆம்ப்ளிஃபை பின்புலம் நிறுவப்பட்ட பின் உள்நுழைவு தொடங்கும். அதுவரை சேமிப்பு இந்தத் தொலைபேசியில் இருக்கும்.',
+    'Sign-in is not switched on in this copy of the app. Saving stays on this phone.',
+    'இந்தச் செயலிப் பதிப்பில் உள்நுழைவு இயக்கப்படவில்லை. சேமிப்பு இந்தத் தொலைபேசியில் மட்டும்.',
   ),
+  checking: tx('Checking sign-in…', 'உள்நுழைவைச் சரிபார்க்கிறது…'),
   email: tx('Email', 'மின்னஞ்சல்'),
   password: tx('Password', 'கடவுச்சொல்'),
   passwordHint: tx(
-    'At least 8 characters, with an uppercase letter, a lowercase letter, a number, and a symbol.',
-    'குறைந்தது 8 எழுத்துகள். ஒரு பெரிய எழுத்து, ஒரு சிறிய எழுத்து, ஒரு எண், ஒரு குறி.',
+    'At least 8 characters. A short sentence is easy to remember.',
+    'குறைந்தது 8 எழுத்துகள். நினைவில் வைக்க எளிதான ஒரு சிறிய வாக்கியம் நல்லது.',
   ),
   create: tx('Create account', 'கணக்கை உருவாக்கு'),
   haveAccount: tx('I already have an account', 'எனக்கு ஏற்கெனவே கணக்கு உள்ளது'),
   enter: tx('Sign in', 'உள்நுழை'),
   needAccount: tx('Create an account', 'கணக்கை உருவாக்கு'),
-  code: tx('Code from the email', 'மின்னஞ்சலில் வந்த குறியீடு'),
-  confirmCode: tx('Confirm', 'உறுதி செய்'),
+  emailInEnglish: tx('The email will be in English.', 'மின்னஞ்சல் ஆங்கிலத்தில் வரும்.'),
+  resend: tx('Send the link again', 'இணைப்பை மீண்டும் அனுப்பு'),
+  resent: tx(
+    'If that address has an account, a new link is on its way. Wait a minute before asking again.',
+    'அந்த முகவரிக்குக் கணக்கு இருந்தால், புதிய இணைப்பு வருகிறது. மீண்டும் கேட்கும் முன் ஒரு நிமிடம் காத்திருங்கள்.',
+  ),
   signOut: tx('Sign out', 'வெளியேறு'),
   signedIn: tx('Signed in', 'உள்நுழைந்துள்ளீர்கள்'),
+  openFromAccount: tx('Open a profile saved on another phone', 'வேறு தொலைபேசியில் சேமித்த சுயவிவரத்தைத் திற'),
+  keepCopy: tx('Keep a copy in my account', 'என் கணக்கில் ஒரு நகலை வை'),
+  keepSensitive: tx(
+    'Also keep the community, disability, pregnancy and marital answers in the account copy',
+    'சமூகம், மாற்றுத்திறன், கர்ப்பம், திருமண நிலை பதில்களையும் கணக்கு நகலில் வை',
+  ),
+  keepSensitiveHint: tx(
+    'Off unless you tick it. Without them, the other phone asks those questions again.',
+    'நீங்கள் குறியிடாவிட்டால் அணைந்திருக்கும். அவை இல்லையென்றால், வேறு தொலைபேசி அந்தக் கேள்விகளை மீண்டும் கேட்கும்.',
+  ),
+  copyKept: tx('A copy is in your account.', 'உங்கள் கணக்கில் ஒரு நகல் உள்ளது.'),
+  inAccount: tx('In your account', 'உங்கள் கணக்கில்'),
+  noneInAccount: tx('Nothing is saved in your account yet.', 'உங்கள் கணக்கில் இன்னும் எதுவும் சேமிக்கப்படவில்லை.'),
+  deleteAll: tx('Delete everything in my account', 'என் கணக்கில் உள்ள அனைத்தையும் நீக்கு'),
+  deleteAllConfirm: tx(
+    'Yes, delete every profile in my account. This cannot be undone.',
+    'ஆம், என் கணக்கில் உள்ள எல்லாச் சுயவிவரங்களையும் நீக்கு. இதைத் திரும்பப் பெற முடியாது.',
+  ),
+  cancel: tx('Cancel', 'வேண்டாம்'),
+  deletedAll: tx('Your account holds no profiles now.', 'உங்கள் கணக்கில் இப்போது எந்தச் சுயவிவரமும் இல்லை.'),
+  closeAccount: tx(
+    'Profiles you delete are gone from the account. To remove the sign-in itself, write to the maintainer through the project page.',
+    'நீக்கிய சுயவிவரங்கள் கணக்கிலிருந்து போய்விடும். உள்நுழைவையே நீக்க, திட்டப் பக்கம் மூலம் பராமரிப்பாளருக்கு எழுதுங்கள்.',
+  ),
+  projectPage: tx('Project page', 'திட்டப் பக்கம்'),
+  askAgain: tx(
+    'These answers were not kept in the account. Answer them again here: community, disability, pregnancy and marital status.',
+    'இந்தப் பதில்கள் கணக்கில் வைக்கப்படவில்லை. இங்கே மீண்டும் பதில் சொல்லுங்கள்: சமூகம், மாற்றுத்திறன், கர்ப்பம், திருமண நிலை.',
+  ),
   publish: tx('Publish the catalog', 'பட்டியலை வெளியிடு'),
   published: tx('Catalog published', 'பட்டியல் வெளியிடப்பட்டது'),
-  editorOnly: tx(
-    'Only a catalog editor can publish. In Cognito, add your user to the group catalog-editors.',
-    'பட்டியல் தொகுப்பாளர் மட்டுமே வெளியிட முடியும். காக்னிட்டோவில் உங்கள் பயனரை catalog-editors குழுவில் சேருங்கள்.',
-  ),
   aiOff: tx(
     'Simpler words were written from the government page. The optional cloud rephrase is off.',
     'எளிய வார்த்தைகள் அரசுப் பக்கத்திலிருந்து எழுதப்பட்டன. விருப்ப மேக மறுசொல் அணைக்கப்பட்டுள்ளது.',
@@ -229,14 +262,20 @@ export const copy = {
     ration: tx('Choose the ration card the family has.', 'குடும்பத்திடம் உள்ள அட்டையைத் தேர்ந்தெடுங்கள்.'),
   },
   authErrors: {
-    UsernameExistsException: tx('An account with this email already exists. Sign in.', 'இந்த மின்னஞ்சலில் கணக்கு உள்ளது. உள்நுழையுங்கள்.'),
-    NotAuthorizedException: tx('That email or password did not match.', 'அந்த மின்னஞ்சல் அல்லது கடவுச்சொல் பொருந்தவில்லை.'),
-    CodeMismatchException: tx('That code is not the one in the email.', 'அந்தக் குறியீடு மின்னஞ்சலில் உள்ளது அல்ல.'),
-    UserNotConfirmedException: tx('Enter the code from the email before signing in.', 'உள்நுழைவதற்கு முன் மின்னஞ்சல் குறியீட்டை எழுதுங்கள்.'),
-    InvalidPasswordException: tx('Use a longer password with upper and lower case, a number, and a symbol.', 'பெரிய எழுத்து, சிறிய எழுத்து, எண், குறி ஆகியவற்றுடன் நீண்ட கடவுச்சொல்லைப் பயன்படுத்துங்கள்.'),
-    LimitExceededException: tx('Too many tries. Wait a few minutes.', 'பல முயற்சிகள். சில நிமிடங்கள் காத்திருங்கள்.'),
-    NetworkError: tx('The network failed. Anything saved on this phone is still here.', 'பிணையம் தோல்வி. இந்தத் தொலைபேசியில் சேமித்தவை இருக்கும்.'),
     empty: tx('Enter an email and a password.', 'மின்னஞ்சல் மற்றும் கடவுச்சொல்லை எழுதுங்கள்.'),
+    badEmail: tx('That email address does not look right.', 'அந்த மின்னஞ்சல் முகவரி சரியாகத் தெரியவில்லை.'),
+    shortPassword: tx('Use a password of at least 8 characters.', 'குறைந்தது 8 எழுத்துகள் உள்ள கடவுச்சொல்லைப் பயன்படுத்துங்கள்.'),
+    wrongPassword: tx('That email or password did not match.', 'அந்த மின்னஞ்சல் அல்லது கடவுச்சொல் பொருந்தவில்லை.'),
+    exists: tx('An account with this email already exists. Sign in.', 'இந்த மின்னஞ்சலில் கணக்கு உள்ளது. உள்நுழையுங்கள்.'),
+    notVerified: tx(
+      'Open the link in the email first. A new link has been sent.',
+      'முதலில் மின்னஞ்சலில் உள்ள இணைப்பைத் திறங்கள். புதிய இணைப்பு அனுப்பப்பட்டுள்ளது.',
+    ),
+    tooMany: tx('Too many tries. Wait a few minutes.', 'பல முயற்சிகள். சில நிமிடங்கள் காத்திருங்கள்.'),
+    network: tx(
+      'The online part could not be reached. Anything saved on this phone is still here.',
+      'இணையப் பகுதியை அடைய முடியவில்லை. இந்தத் தொலைபேசியில் சேமித்தவை அப்படியே இருக்கும்.',
+    ),
     unknown: tx('That did not work. Check the details and try again.', 'அது நடக்கவில்லை. விவரங்களைப் பார்த்து மீண்டும் முயலுங்கள்.'),
   },
 } as const;
@@ -247,6 +286,13 @@ export function t(locale: Locale, text: Localized): string {
 
 export function fieldError(locale: Locale, error: FieldError): string {
   return t(locale, copy.errors[error]);
+}
+
+export function checkEmail(locale: Locale, email: string): string {
+  if (locale === 'ta') {
+    return `${email} முகவரிக்கு ஓர் இணைப்பை அனுப்பினோம். அதைத் திறந்து, பிறகு இங்கே வந்து உள்நுழையுங்கள்.`;
+  }
+  return `We sent a link to ${email}. Open it, then come back here and sign in.`;
 }
 
 export function resultSummary(locale: Locale, likely: number, possible: number): string {

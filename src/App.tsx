@@ -6,9 +6,12 @@ import type { Locale } from './data/text';
 import { draftFromAnswers, emptyDraft, problemsForStep, toAnswers, type Draft, type FieldError } from './engine/draft';
 import { matchSchemes } from './engine/match';
 import { decodeShare, encodeShare } from './engine/shareCode';
+import { draftNeedingAnswers } from './engine/privacy';
 import type { Answers } from './engine/types';
 import { copy as ui, t } from './i18n';
+import type { CloudProfile } from './lib/account';
 import { forgetProfile, loadProfiles, rememberProfile, type SavedProfile } from './lib/profiles';
+import { Account, useAccount } from './components/Account';
 import { ErrorBoundary } from './components/ErrorBoundary';
 import { Questions } from './components/Questions';
 import { Results } from './components/Results';
@@ -40,6 +43,8 @@ function Shell() {
   const [copy] = useState<Map<string, Scheme>>(bundled);
   const [profiles, setProfiles] = useState<SavedProfile[]>([]);
   const [notice, setNotice] = useState<string | null>(null);
+  const [questionsNote, setQuestionsNote] = useState<string | null>(null);
+  const account = useAccount();
 
   useEffect(() => {
     window.scrollTo(0, 0);
@@ -81,6 +86,19 @@ function Shell() {
     window.history.replaceState(null, '', `#s=${encodeURIComponent(share)}`);
   }
 
+  /** A profile from the account: ask again for any sensitive answer that was not kept. */
+  function openCloud(profile: CloudProfile) {
+    if (profile.leftOut.length === 0) {
+      show(profile.answers);
+      return;
+    }
+    setDraft(draftNeedingAnswers(draftFromAnswers(profile.answers), profile.leftOut));
+    setErrors([]);
+    setStep(3);
+    setQuestionsNote(t(locale, ui.askAgain));
+    setScreen('questions');
+  }
+
   function nextStep() {
     const found = problemsForStep(draft, step);
     setErrors(found);
@@ -93,7 +111,10 @@ function Shell() {
       return;
     }
     const ready = toAnswers(draft);
-    if (ready) show(ready);
+    if (ready) {
+      setQuestionsNote(null);
+      show(ready);
+    }
   }
 
   async function shareResult() {
@@ -126,7 +147,7 @@ function Shell() {
       setProfiles(loadProfiles());
       setNotice(t(locale, ui.saved));
     } catch {
-      setNotice(t(locale, ui.authErrors.NetworkError));
+      setNotice(t(locale, ui.notSaved));
     }
   }
 
@@ -206,9 +227,29 @@ function Shell() {
                 ))}
               </section>
             )}
+            {account.status.kind !== 'off' && (
+              <section className="panel">
+                {account.status.kind === 'signed-in' ? (
+                  <>
+                    <h2>{t(locale, ui.account)}</h2>
+                    <Account account={account} locale={locale} onOpen={openCloud} />
+                  </>
+                ) : (
+                  <details>
+                    <summary>{t(locale, ui.openFromAccount)}</summary>
+                    <Account account={account} locale={locale} onOpen={openCloud} />
+                  </details>
+                )}
+              </section>
+            )}
           </section>
         )}
 
+        {screen === 'questions' && questionsNote && (
+          <p className="banner" role="status">
+            {questionsNote}
+          </p>
+        )}
         {screen === 'questions' && (
           <Questions
             locale={locale}
@@ -251,12 +292,13 @@ function Shell() {
             onOpen={(profile) => show(profile.answers)}
             onForget={(id) => setProfiles(forgetProfile(id))}
             onShare={() => void shareResult()}
-          >
-            <div className="stack" style={{ marginTop: '1rem' }}>
-              <h3>{t(locale, ui.account)}</h3>
-              <p className="hint">{t(locale, ui.accountOff)}</p>
-            </div>
-          </Results>
+            account={(label) => (
+              <div className="stack account">
+                <h3>{t(locale, ui.account)}</h3>
+                <Account account={account} locale={locale} onOpen={openCloud} answers={answers ?? undefined} label={label} />
+              </div>
+            )}
+          />
         )}
 
         {screen !== 'welcome' && (

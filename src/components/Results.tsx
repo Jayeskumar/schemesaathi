@@ -20,7 +20,8 @@ type Props = {
   onOpen: (profile: SavedProfile) => void;
   onForget: (id: string) => void;
   onShare: () => void;
-  children?: ReactNode;
+  /** The optional-account panel, given the profile name typed above it. */
+  account?: (label: string) => ReactNode;
 };
 
 export function Results({
@@ -36,7 +37,7 @@ export function Results({
   onOpen,
   onForget,
   onShare,
-  children,
+  account,
 }: Props) {
   const [filter, setFilter] = useState<Category | 'all'>('all');
   const [label, setLabel] = useState('');
@@ -130,7 +131,7 @@ export function Results({
             </ul>
           </>
         )}
-        {children}
+        {account?.(label)}
       </section>
 
       <div className="row no-print" style={{ marginTop: '0.8rem' }}>
