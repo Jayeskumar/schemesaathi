@@ -12,6 +12,9 @@ create table public.catalog_meta (
   updated_by      text references auth."user"(id) on delete set null
 );
 
+-- db lint flags a foreign key with no index, even on a one-row table.
+create index catalog_meta_updated_by_idx on public.catalog_meta (updated_by);
+
 create trigger catalog_meta_stamp before update on public.catalog_meta
   for each row execute function private.stamp_editor();
 
