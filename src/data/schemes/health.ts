@@ -176,8 +176,8 @@ export const healthSchemes = [
     ),
     benefits: [
       tx(
-        'First child: ₹3,000 after registration and at least two ante-natal check-ups, then ₹2,000 after childbirth and the first immunisation cycle.',
-        'முதல் குழந்தை: பதிவு மற்றும் குறைந்தது இரண்டு கர்ப்பப் பரிசோதனைக்குப் பின் ₹3,000. பிறப்பு மற்றும் முதல் தடுப்பூசி சுற்றுக்குப் பின் ₹2,000.',
+        'First child: ₹3,000 after registering the pregnancy and at least one ante-natal check-up within 6 months of the last period, then ₹2,000 after the birth is registered and the first round of vaccines.',
+        'முதல் குழந்தை: கர்ப்பத்தைப் பதிவு செய்து, கடைசி மாதவிடாய் நாளிலிருந்து 6 மாதத்துக்குள் குறைந்தது ஒரு கர்ப்பப் பரிசோதனை செய்த பின் ₹3,000. பிறப்பைப் பதிவு செய்து முதல் தடுப்பூசி சுற்று முடிந்த பின் ₹2,000.',
       ),
       tx(
         'Second child, if a girl: ₹6,000 in one instalment after birth and immunisation.',
@@ -190,10 +190,10 @@ export const healthSchemes = [
       'The anganwadi or the health facility that registers pregnancies. In Tamil Nadu, start with the village health nurse.',
       'கர்ப்பத்தைப் பதிவு செய்யும் அங்கன்வாடி அல்லது சுகாதார நிலையம். தமிழ்நாட்டில் கிராம சுகாதார செவிலியரிடம் தொடங்குங்கள்.',
     ),
-    sourceUrl: 'https://wcd.gov.in/',
+    sourceUrl: 'https://wcd.gov.in/offerings/pradhan-mantri-matru-vandana-yojana',
     sourceLabel: tx(
-      'Ministry of Women and Child Development, PMMVY frequently asked questions',
-      'பெண்கள் மற்றும் குழந்தைகள் மேம்பாட்டு அமைச்சகம், மாத்ரு வந்தனா அடிக்கடி கேட்கப்படும் கேள்விகள்',
+      'Ministry of Women and Child Development, PMMVY scheme page and frequently asked questions',
+      'பெண்கள் மற்றும் குழந்தைகள் மேம்பாட்டு அமைச்சகம், மாத்ரு வந்தனா திட்டப் பக்கம் மற்றும் அடிக்கடி கேட்கப்படும் கேள்விகள்',
     ),
     certainty: 'cited',
     caution: tx(
