@@ -111,25 +111,29 @@ export const healthSchemes = [
     benefitKind: 'cash',
     government: 'tamil-nadu',
     headline: tx(
-      '₹18,000 in cash and nutrition kits for an eligible pregnancy',
-      'தகுதியான கர்ப்பத்திற்குப் பணமாகவும் சத்துப் பொட்டலங்களாகவும் ₹18,000',
+      'Up to ₹18,000 in cash and nutrition kits for an eligible pregnancy',
+      'தகுதியான கர்ப்பத்திற்குப் பணமாகவும் சத்துப் பொட்டலங்களாகவும் ₹18,000 வரை',
     ),
     summary: tx(
       'Tamil Nadu’s maternity support, paid in steps around check-ups, delivery, and the baby’s vaccines. Part of the cash is the central maternity scheme.',
       'தமிழ்நாட்டின் மகப்பேறு உதவி. பரிசோதனை, பிரசவம், குழந்தை தடுப்பூசி ஆகிய நேரங்களில் தவணைகளாக வழங்கப்படும். பணத்தின் ஒரு பகுதி மத்திய மகப்பேறு திட்டம்.',
     ),
     plain: tx(
-      'Register the pregnancy early with the village health nurse. The total support described for this scheme is ₹18,000, some as money in the bank and some as two nutrition kits. The nurse knows which instalment is next.',
-      'கர்ப்பத்தை விரைவில் கிராம சுகாதார செவிலியரிடம் பதிவு செய்யுங்கள். இந்தத் திட்டத்தின் மொத்த உதவி ₹18,000 என்று சொல்லப்படுகிறது. ஒரு பகுதி வங்கியில் பணம். ஒரு பகுதி இரண்டு சத்துப் பொட்டலங்கள். அடுத்தத் தவணை எது என்று செவிலியருக்குத் தெரியும்.',
+      'Register the pregnancy early with the village health nurse. For a first or second child the total is ₹18,000, some as money in the bank and some as two nutrition kits. For a third or later child, or a mother who has come from another state, the total is ₹8,000. The nurse knows which instalment is next.',
+      'கர்ப்பத்தை விரைவில் கிராம சுகாதார செவிலியரிடம் பதிவு செய்யுங்கள். முதல் அல்லது இரண்டாவது குழந்தைக்கு மொத்தம் ₹18,000. ஒரு பகுதி வங்கியில் பணம். ஒரு பகுதி இரண்டு சத்துப் பொட்டலங்கள். மூன்றாவது அல்லது அதற்குப் பிந்தைய குழந்தைக்கும், வேறு மாநிலத்திலிருந்து வந்த தாய்க்கும் மொத்தம் ₹8,000. அடுத்தத் தவணை எது என்று செவிலியருக்குத் தெரியும்.',
     ),
     benefits: [
       tx(
-        'Total assistance of ₹18,000, described as cash plus two nutrition kits.',
-        'மொத்த உதவி ₹18,000. பணம் மற்றும் இரண்டு சத்துப் பொட்டலங்கள் என்று விவரிக்கப்படுகிறது.',
+        'Up to ₹18,000 for a first or second child, as cash plus two nutrition kits. Part of it is the central PMMVY money.',
+        'முதல் அல்லது இரண்டாவது குழந்தைக்கு ₹18,000 வரை. பணம் மற்றும் இரண்டு சத்துப் பொட்டலங்கள். அதில் ஒரு பகுதி மத்திய மாத்ரு வந்தனா பணம்.',
       ),
       tx(
-        'A widely reported split is ₹6,000 in the fourth month, ₹6,000 four months after delivery, ₹2,000 at nine months after delivery, and two kits of ₹2,000. An older PICME FAQ shows a different split of the same ₹18,000.',
-        'பரவலாகச் சொல்லப்படும் பிரிவு: நான்காம் மாதத்தில் ₹6,000, பிரசவத்திற்கு நான்கு மாதம் கழித்து ₹6,000, பிரசவத்திற்கு ஒன்பது மாதம் கழித்து ₹2,000, ₹2,000 மதிப்புள்ள இரண்டு பொட்டலங்கள். பழைய பிக்மி கேள்வி-பதில் அதே ₹18,000ஐ வேறு பிரிவில் காட்டுகிறது.',
+        'The state policy note lists a ₹2,000 nutrition kit in the 3rd month, ₹6,000 in the 4th month, a second ₹2,000 kit in the 6th month, ₹6,000 four months after delivery, and ₹2,000 nine months after delivery.',
+        'மாநிலக் கொள்கைக் குறிப்பின் பட்டியல்: 3ஆம் மாதம் ₹2,000 சத்துப் பொட்டலம், 4ஆம் மாதம் ₹6,000, 6ஆம் மாதம் இரண்டாவது ₹2,000 பொட்டலம், பிரசவத்திற்கு நான்கு மாதம் கழித்து ₹6,000, பிரசவத்திற்கு ஒன்பது மாதம் கழித்து ₹2,000.',
+      ),
+      tx(
+        'For a third or later birth, and for mothers who have come from another state: ₹8,000 in all, as the two kits and ₹4,000 after delivery.',
+        'மூன்றாவது அல்லது அதற்குப் பிந்தைய பிரசவத்துக்கும், வேறு மாநிலத்திலிருந்து வந்த தாய்மார்களுக்கும்: மொத்தம் ₹8,000. இரண்டு சத்துப் பொட்டலங்களும் பிரசவத்திற்குப் பின் ₹4,000உம்.',
       ),
     ],
     documents: [docs.aadhaar, docs.bank, docs.ration, docs.photo],
@@ -138,16 +142,12 @@ export const healthSchemes = [
       'The village health nurse, the urban health nurse, or the nearest primary health centre. Registration is on the PICME portal.',
       'கிராம சுகாதார செவிலியர், நகர சுகாதார செவிலியர், அல்லது அருகிலுள்ள ஆரம்ப சுகாதார நிலையம். பதிவு பிக்மி தளத்தில்.',
     ),
-    sourceUrl: 'https://picme.tn.gov.in/',
+    sourceUrl: 'https://cms.tn.gov.in/cms_migrated/document/docfiles/hfw_e_pn_2026_27.pdf',
     sourceLabel: tx(
-      'PICME portal of the Directorate of Public Health, Tamil Nadu. The instalment split should be confirmed with the nurse.',
-      'தமிழ்நாடு பொது சுகாதார இயக்ககத்தின் பிக்மி தளம். தவணைப் பிரிவை செவிலியரிடம் உறுதி செய்யுங்கள்.',
+      'Tamil Nadu Health and Family Welfare Department, Policy Note 2026-27, section 6.6.1 and Table 6.1. Registration is on the PICME portal.',
+      'தமிழ்நாடு மக்கள் நல்வாழ்வு மற்றும் குடும்ப நலத் துறை, கொள்கைக் குறிப்பு 2026-27, பிரிவு 6.6.1, அட்டவணை 6.1. பதிவு பிக்மி தளத்தில்.',
     ),
-    certainty: 'partial',
-    uncertainty: tx(
-      'The ₹18,000 total is consistent across the PICME FAQ and later public descriptions. The instalment dates differ between those documents. The nurse’s current checklist wins.',
-      '₹18,000 மொத்தம் பிக்மி கேள்வி-பதிலிலும் பின்னர் வெளியான விளக்கங்களிலும் ஒன்று. தவணை நாட்கள் அந்த ஆவணங்களுக்கிடையே வேறுபடுகின்றன. செவிலியரின் இன்றைய பட்டியலே இறுதி.',
-    ),
+    certainty: 'cited',
     caution: tx(
       'Do not expect this full amount and the full central PMMVY amount as two separate purses. Tamil Nadu builds the central maternity money into this scheme.',
       'இந்த முழுத் தொகையையும், மத்திய மாத்ரு வந்தனாவின் முழுத் தொகையையும் இரண்டு தனி பணப்பைகளாக எதிர்பார்க்க வேண்டாம். தமிழ்நாடு மத்திய மகப்பேறு பணத்தை இந்தத் திட்டத்துக்குள் சேர்த்து வழங்குகிறது.',

@@ -327,8 +327,8 @@ export function matchSchemes(answers: Answers): MatchReport {
       [tx('You said this person is pregnant or has recently given birth.', 'கர்ப்பமாக உள்ளார் அல்லது அண்மையில் பிரசவித்துள்ளார் என்று சொன்னீர்கள்.')],
       [
         tx(
-          'Register early with the village health nurse. The ₹18,000 total is consistent. The instalment dates should be taken from the nurse.',
-          'விரைவில் கிராம சுகாதார செவிலியரிடம் பதிவு செய்யுங்கள். ₹18,000 மொத்தம் ஒத்துப்போகிறது. தவணை நாட்களைச் செவிலியரிடமிருந்து பெறுங்கள்.',
+          'Register early with the village health nurse. The total is up to ₹18,000 for a first or second child, and ₹8,000 for a third or later child or a mother from another state.',
+          'விரைவில் கிராம சுகாதார செவிலியரிடம் பதிவு செய்யுங்கள். முதல் அல்லது இரண்டாவது குழந்தைக்கு மொத்தம் ₹18,000 வரை. மூன்றாவது அல்லது பிந்தைய குழந்தைக்கும் வேறு மாநிலத் தாய்க்கும் ₹8,000.',
         ),
       ],
     );
