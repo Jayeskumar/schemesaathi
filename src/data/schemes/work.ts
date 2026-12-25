@@ -449,8 +449,8 @@ export const workSchemes = [
     ),
     benefits: [
       tx(
-        'A unique registration for an unorganised worker aged 16 to 59.',
-        '16 முதல் 59 வயது முறைசாராத் தொழிலாளருக்கு ஒரு தனிப் பதிவு.',
+        'A unique registration for an unorganised worker aged 16 or older who is not a member of EPFO, ESIC or the government-funded NPS.',
+        '16 வயது அல்லது அதற்கு மேற்பட்ட, இ.பி.எஃப்.ஓ., இ.எஸ்.ஐ.சி., அல்லது அரசு நிதியுடன் கூடிய என்.பி.எஸ். உறுப்பினர் அல்லாத முறைசாராத் தொழிலாளருக்கு ஒரு தனிப் பதிவு.',
       ),
     ],
     documents: [docs.aadhaar, docs.bank],
@@ -459,8 +459,11 @@ export const workSchemes = [
       'The e-Shram website, or a common service centre. If they ask for a fee, use the website yourself.',
       'இ-ஷ்ரம் இணையதளம், அல்லது பொதுச் சேவை மையம். அவர்கள் கட்டணம் கேட்டால் இணையதளத்தை நீங்களே பயன்படுத்துங்கள்.',
     ),
-    sourceUrl: 'https://eshram.gov.in/',
-    sourceLabel: tx('e-Shram portal, Ministry of Labour and Employment', 'இ-ஷ்ரம் இணையதளம், தொழிலாளர் மற்றும் வேலைவாய்ப்பு அமைச்சகம்'),
+    sourceUrl: 'https://eshram.gov.in/e-shram-objectives',
+    sourceLabel: tx(
+      'e-Shram portal, Ministry of Labour and Employment: who can register',
+      'இ-ஷ்ரம் இணையதளம், தொழிலாளர் மற்றும் வேலைவாய்ப்பு அமைச்சகம்: யார் பதியலாம்',
+    ),
     certainty: 'cited',
   }),
 ];

@@ -708,7 +708,8 @@ export function matchSchemes(answers: Answers): MatchReport {
   }
 
   const unorganisedOccupations: Occupation[] = ['farmer', 'agri-labour', 'daily-wage', 'artisan', 'homemaker', 'unemployed', 'other'];
-  if (age >= 16 && age <= 59 && (flags.unorganizedWorker || unorganisedOccupations.includes(occupation))) {
+  // The e-Shram portal sets a minimum age of 16 and no upper age limit.
+  if (age >= 16 && (flags.unorganizedWorker || unorganisedOccupations.includes(occupation))) {
     add(
       bag,
       'eshram',

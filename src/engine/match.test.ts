@@ -164,6 +164,11 @@ describe('edges', () => {
     expect(text).not.toMatch(/100 days a year|100 நாள் வரை/);
   });
 
+  it('offers e-Shram registration from 16 with no upper age limit', () => {
+    expect(matchIds(matchSchemes(withAnswers({ age: 65 })))).toContain('eshram');
+    expect(matchIds(matchSchemes(withAnswers({ age: 15 })))).not.toContain('eshram');
+  });
+
   it('does not offer MGNREGA inside Chennai', () => {
     const all = matchIds(matchSchemes(withAnswers({ districtId: 'chennai', gender: 'man', flags: { widow: false } })));
     expect(all).not.toContain('mgnrega');
