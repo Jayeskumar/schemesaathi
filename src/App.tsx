@@ -1,6 +1,6 @@
 import { useEffect, useMemo, useState } from 'react';
 import { schemes } from './data/schemes';
-import type { Scheme } from './data/scheme';
+import { CATALOG_VERSION, type Scheme } from './data/scheme';
 import { selvi } from './data/samples';
 import type { Locale } from './data/text';
 import { draftFromAnswers, emptyDraft, problemsForStep, toAnswers, type Draft, type FieldError } from './engine/draft';
@@ -10,6 +10,8 @@ import { draftNeedingAnswers } from './engine/privacy';
 import type { Answers } from './engine/types';
 import { copy as ui, t } from './i18n';
 import type { CloudProfile } from './lib/account';
+import { catalogSource } from './lib/catalogRemote';
+import { applyWording, isDue, readCache, refreshCatalog, writeCache } from './lib/catalogSync';
 import { forgetProfile, loadProfiles, rememberProfile, type SavedProfile } from './lib/profiles';
 import { Account, useAccount } from './components/Account';
 import { ErrorBoundary } from './components/ErrorBoundary';
@@ -17,6 +19,22 @@ import { Questions } from './components/Questions';
 import { Results } from './components/Results';
 
 const bundled = new Map(schemes.map((scheme) => [scheme.id, scheme]));
+
+function safeStorage(): Storage | undefined {
+  try {
+    return window.localStorage;
+  } catch {
+    return undefined;
+  }
+}
+
+/** The bundled catalog with any wording kept from an earlier check. No network. */
+function startingCopy() {
+  const cache = readCache(safeStorage());
+  return cache ? applyWording(bundled, cache.wording) : { copy: new Map(bundled), changed: 0 };
+}
+
+type CatalogState = 'local' | 'updated' | 'unreachable';
 
 function readStoredLocale(): Locale {
   try {
@@ -40,7 +58,9 @@ function Shell() {
   const [draft, setDraft] = useState<Draft>(emptyDraft);
   const [answers, setAnswers] = useState<Answers | null>(null);
   const [errors, setErrors] = useState<FieldError[]>([]);
-  const [copy] = useState<Map<string, Scheme>>(bundled);
+  const [catalog, setCatalog] = useState(startingCopy);
+  const [catalogState, setCatalogState] = useState<CatalogState>(() => (catalog.changed > 0 ? 'updated' : 'local'));
+  const copy: Map<string, Scheme> = catalog.copy;
   const [profiles, setProfiles] = useState<SavedProfile[]>([]);
   const [notice, setNotice] = useState<string | null>(null);
   const [questionsNote, setQuestionsNote] = useState<string | null>(null);
@@ -73,6 +93,32 @@ function Shell() {
       }
     }
   }, []);
+
+  // The daily wording check runs only once someone reaches their results.
+  useEffect(() => {
+    if (screen !== 'results') return;
+    const storage = safeStorage();
+    const cache = readCache(storage);
+    const now = Date.now();
+    if (!isDue(cache, now)) return;
+    const source = catalogSource();
+    if (!source) return;
+    let live = true;
+    void refreshCatalog(source, cache, bundled, CATALOG_VERSION, now).then((result) => {
+      if (result.state !== 'unreachable') writeCache(storage, result.cache);
+      if (!live) return;
+      if (result.state === 'unreachable') {
+        setCatalogState('unreachable');
+        return;
+      }
+      const next = applyWording(bundled, result.cache.wording);
+      setCatalog(next);
+      setCatalogState(next.changed > 0 ? 'updated' : 'local');
+    });
+    return () => {
+      live = false;
+    };
+  }, [screen]);
 
   const report = useMemo(() => (answers ? matchSchemes(answers) : null), [answers]);
 
@@ -151,7 +197,7 @@ function Shell() {
     }
   }
 
-  const banner = t(locale, ui.localBanner);
+  const banner = t(locale, catalogState === 'updated' ? ui.remoteBanner : catalogState === 'unreachable' ? ui.remoteError : ui.localBanner);
 
   return (
     <>
