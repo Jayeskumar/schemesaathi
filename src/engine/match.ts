@@ -492,11 +492,11 @@ export function matchSchemes(answers: Answers): MatchReport {
         bag,
         'breakfast',
         'possible',
-        [tx('Primary classes in Tamil Nadu can get the breakfast scheme.', 'தமிழ்நாட்டுத் தொடக்க வகுப்புகளுக்குக் காலை உணவுத் திட்டம் கிடைக்கலாம்.')],
+        [tx('Classes 1 to 8 in Tamil Nadu can get the school breakfast scheme.', 'தமிழ்நாட்டில் 1 முதல் 8 வகுப்புகளுக்குப் பள்ளிக் காலை உணவுத் திட்டம் கிடைக்கலாம்.')],
         [
           tx(
-            'The charter describes standards 1 to 5, in government primary schools and in rural aided primary schools.',
-            'பட்டியல் 1 முதல் 5 வகுப்புகளை, அரசுத் தொடக்கப் பள்ளிகளிலும் ஊரக உதவி பெறும் தொடக்கப் பள்ளிகளிலும், விவரிக்கிறது.',
+            'Classes 1 to 5 in government schools and rural aided schools. From 2026-27, also classes 6 to 8 in government and government-aided schools. Ask the school.',
+            'அரசுப் பள்ளிகளிலும் ஊரக உதவி பெறும் பள்ளிகளிலும் 1 முதல் 5 வகுப்புகள். 2026-27 முதல் அரசு மற்றும் அரசு உதவி பெறும் பள்ளிகளில் 6 முதல் 8 வகுப்புகளும். பள்ளியில் கேளுங்கள்.',
           ),
         ],
       );

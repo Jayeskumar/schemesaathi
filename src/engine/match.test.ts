@@ -116,6 +116,15 @@ describe('her daughter', () => {
     expect(matchIds(matchSchemes({ ...disabled, student: 'school-1-8', age: 12 }))).not.toContain('disability-scholarship');
   });
 
+  it('describes the renamed breakfast scheme with classes 6 to 8 added in 2026-27', () => {
+    const report = matchSchemes({ ...selviDaughter, student: 'school-1-8', age: 12 });
+    const breakfast = report.matches.find((item) => item.scheme.id === 'breakfast');
+    expect(breakfast).toBeDefined();
+    expect(breakfast!.scheme.name.en).toContain('Perunthalaivar Kamarajar');
+    expect(breakfast!.caveats.map((line) => line.en).join(' ')).toContain('classes 6 to 8');
+    expect(breakfast!.scheme.caution?.en).not.toContain('Classes 6 to 8 get the mid-day meal');
+  });
+
   it('does not check caste scholarships when community is skipped', () => {
     const report = matchSchemes({ ...selviDaughter, category: 'unknown' });
     expect(matchIds(report)).not.toContain('post-matric-sc');

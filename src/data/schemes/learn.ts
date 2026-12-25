@@ -406,40 +406,47 @@ export const learnSchemes = [
   }),
   scheme({
     id: 'breakfast',
-    name: tx('Chief Minister’s Breakfast Scheme', 'முதலமைச்சரின் காலை உணவுத் திட்டம்'),
+    name: tx(
+      'Perunthalaivar Kamarajar Breakfast Scheme (formerly the Chief Minister’s Breakfast Scheme)',
+      'பெருந்தலைவர் காமராஜர் காலை உணவுத் திட்டம் (முன்பு முதலமைச்சரின் காலை உணவுத் திட்டம்)',
+    ),
     category: 'nutrition',
     benefitKind: 'service',
     government: 'tamil-nadu',
     headline: tx(
-      'Breakfast at government primary schools, and at aided primary schools in rural areas',
-      'அரசுத் தொடக்கப் பள்ளிகளிலும், ஊரக அரசு உதவி பெறும் தொடக்கப் பள்ளிகளிலும் காலை உணவு',
+      'School breakfast for classes 1 to 5, and from 2026-27 for classes 6 to 8',
+      '1 முதல் 5 வகுப்புகளுக்கும், 2026-27 முதல் 6 முதல் 8 வகுப்புகளுக்கும் பள்ளிக் காலை உணவு',
     ),
     summary: tx(
-      'A Tamil Nadu meal before class for primary children. The citizen’s charter describes coverage of government primary schools and, from 2024, aided primary schools in rural areas.',
-      'தொடக்க வகுப்புக் குழந்தைகளுக்கு வகுப்புக்கு முன் தமிழ்நாட்டு உணவு. குடிமக்கள் பட்டியல் அரசுத் தொடக்கப் பள்ளிகளையும், 2024 முதல் ஊரக அரசு உதவி பெறும் தொடக்கப் பள்ளிகளையும் விவரிக்கிறது.',
+      'A Tamil Nadu meal before class. It covers classes 1 to 5 in government schools and rural aided schools. In 2026-27 it is being extended to classes 6 to 8 in government and government-aided schools.',
+      'வகுப்புக்கு முன் தமிழ்நாட்டு உணவு. அரசுப் பள்ளிகளிலும் ஊரக அரசு உதவி பெறும் பள்ளிகளிலும் 1 முதல் 5 வகுப்புகளுக்கு உண்டு. 2026-27இல் அரசு மற்றும் அரசு உதவி பெறும் பள்ளிகளின் 6 முதல் 8 வகுப்புகளுக்கும் விரிவாக்கப்படுகிறது.',
     ),
     plain: tx(
-      'A child in class 1 to 5 at a covered school should get breakfast. You do not fill a form. Ask the school if your child’s class is included. This is food at school, not money.',
-      'உள்ளடங்கிய பள்ளியில் 1 முதல் 5 வகுப்புக் குழந்தைக்குக் காலை உணவு கிடைக்க வேண்டும். படிவம் நிரப்ப வேண்டியதில்லை. உங்கள் பிள்ளையின் வகுப்பு சேர்ந்திருக்கிறதா என்று பள்ளியில் கேளுங்கள். இது பள்ளியில் உணவு. பணம் அல்ல.',
+      'A child in class 1 to 8 at a covered school should get breakfast. Classes 6 to 8 were added in 2026-27, and the revised budget gave 17 September 2026 as the start. You do not fill a form. Ask the school if your child’s class is included. This is food at school, not money.',
+      'உள்ளடங்கிய பள்ளியில் 1 முதல் 8 வகுப்புக் குழந்தைக்குக் காலை உணவு கிடைக்க வேண்டும். 6 முதல் 8 வகுப்புகள் 2026-27இல் சேர்க்கப்பட்டன. திருத்திய வரவு-செலவுத் திட்டம் 17 செப்டம்பர் 2026ஐத் தொடக்க நாளாகச் சொன்னது. படிவம் நிரப்ப வேண்டியதில்லை. உங்கள் பிள்ளையின் வகுப்பு சேர்ந்திருக்கிறதா என்று பள்ளியில் கேளுங்கள். இது பள்ளியில் உணவு. பணம் அல்ல.',
     ),
     benefits: [
       tx(
-        'A breakfast meal on school days for primary classes in the schools named in the citizen’s charter.',
-        'குடிமக்கள் பட்டியல் சொல்லும் பள்ளிகளின் தொடக்க வகுப்புகளுக்குப் பள்ளி நாட்களில் காலை உணவு.',
+        'A breakfast meal on school days: classes 1 to 5 in government schools and rural aided schools, and classes 6 to 8 in government and government-aided schools from 2026-27.',
+        'பள்ளி நாட்களில் காலை உணவு: அரசுப் பள்ளிகளிலும் ஊரக உதவி பெறும் பள்ளிகளிலும் 1 முதல் 5 வகுப்புகளுக்கு, 2026-27 முதல் அரசு மற்றும் அரசு உதவி பெறும் பள்ளிகளில் 6 முதல் 8 வகுப்புகளுக்கு.',
       ),
     ],
     documents: [docs.student],
     applyUrl: charter,
     whereToGo: tx('The head teacher. No separate application.', 'தலைமையாசிரியர். தனி விண்ணப்பம் இல்லை.'),
-    sourceUrl: charter,
+    sourceUrl: 'https://cms.tn.gov.in/cms_migrated/document/docfiles/swwe_e_pn_2026_27.pdf',
     sourceLabel: tx(
-      'Social Welfare Citizen’s Charter 2025, Chief Minister’s Breakfast Scheme',
-      'சமூக நலக் குடிமக்கள் பட்டியல் 2025, முதலமைச்சரின் காலை உணவுத் திட்டம்',
+      'Social Welfare and Women Empowerment Department, Policy Note 2026-27, section 1.2.4, and the Revised Budget Speech 2026-27, paragraph 51',
+      'சமூக நலன் மற்றும் மகளிர் உரிமைத் துறை, கொள்கைக் குறிப்பு 2026-27, பிரிவு 1.2.4, மற்றும் திருத்திய வரவு-செலவுத் திட்ட உரை 2026-27, பத்தி 51',
     ),
-    certainty: 'cited',
+    certainty: 'partial',
+    uncertainty: tx(
+      'The 2026-27 policy note says classes 6 to 8 are being added. This app has not seen a notice that every school has started, so ask the school.',
+      '6 முதல் 8 வகுப்புகள் சேர்க்கப்படுகின்றன என்று 2026-27 கொள்கைக் குறிப்பு சொல்கிறது. எல்லாப் பள்ளிகளும் தொடங்கிவிட்டன என்ற அறிவிப்பை இந்தச் செயலி பார்க்கவில்லை. அதனால் பள்ளியில் கேளுங்கள்.',
+    ),
     caution: tx(
-      'Classes 6 to 8 get the mid-day meal. Breakfast in the charter is described for primary classes, standards 1 to 5.',
-      '6 முதல் 8 வகுப்புக்கு மதிய உணவு உண்டு. பட்டியலில் காலை உணவு தொடக்க வகுப்புகளான 1 முதல் 5க்கு என்று விவரிக்கப்படுகிறது.',
+      'This is in addition to the mid-day meal. For classes 1 to 5, the citizen’s charter names government schools and aided schools in rural areas.',
+      'இது மதிய உணவுக்குக் கூடுதல். 1 முதல் 5 வகுப்புகளுக்கு, குடிமக்கள் பட்டியல் அரசுப் பள்ளிகளையும் ஊரக உதவி பெறும் பள்ளிகளையும் குறிப்பிடுகிறது.',
     ),
   }),
 ];
