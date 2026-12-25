@@ -4,6 +4,8 @@ import { CATALOG_VERSION, REVIEWED_ON } from '../../src/data/scheme';
 import { schemes } from '../../src/data/schemes';
 import { encodeShare } from '../../src/engine/shareCode';
 import { selvi } from '../../src/data/samples';
+import { IMPACT_EVENT_TYPES, resultsEvents } from '../../src/engine/impact';
+import { matchSchemes } from '../../src/engine/match';
 import { readMigrations } from './project';
 
 /**
@@ -243,8 +245,8 @@ describe('impact_events: anyone can count, nobody can read rows', () => {
       null,
       `insert into public.impact_events (event_type, scheme_key, district_id) values
         ('results_shown', null, 'virudhunagar'),
-        ('scheme_shown', 'widow-pension', 'virudhunagar'),
-        ('scheme_shown', 'cmchis', 'virudhunagar')`,
+        ('scheme_shown', 'widow-pension', null),
+        ('scheme_shown', 'cmchis', null)`,
     );
     await expect(as(null, `select * from public.impact_events`)).rejects.toMatchObject({ code: '42501' });
     await expect(as('anyone', `select * from public.impact_events`)).rejects.toMatchObject({ code: '42501' });
@@ -252,6 +254,29 @@ describe('impact_events: anyone can count, nobody can read rows', () => {
       `select bool_and(day = (now() at time zone 'Asia/Kolkata')::date) as ok from public.impact_events`,
     );
     expect(today?.ok).toBe(true);
+  });
+
+  it('accepts exactly the rows the app builds for a results screen', async () => {
+    const events = resultsEvents(matchSchemes(selvi), selvi.districtId);
+    expect(events.length).toBeGreaterThan(1);
+    const values = events.map((_, i) => `($${i * 3 + 1}, $${i * 3 + 2}, $${i * 3 + 3})`).join(', ');
+    const params = events.flatMap((event) => [event.event_type, event.scheme_key ?? null, event.district_id ?? null]);
+    await as(null, `insert into public.impact_events (event_type, scheme_key, district_id) values ${values}`, params);
+  });
+
+  it('never stores a scheme and a district on the same row', async () => {
+    await expect(
+      as(null, `insert into public.impact_events (event_type, scheme_key, district_id) values ('official_opened', 'widow-pension', 'chennai')`),
+    ).rejects.toMatchObject({ code: '23514' });
+    await expect(
+      as(null, `insert into public.impact_events (event_type, district_id) values ('checklist_printed', 'chennai')`),
+    ).rejects.toMatchObject({ code: '23514' });
+  });
+
+  it('allows exactly the event types the app sends', async () => {
+    const sql = readMigrations().find((migration) => migration.file.includes('impact_events'))?.sql ?? '';
+    const listed = /event_type in \(([^)]*)\)/.exec(sql)?.[1]?.match(/'([a-z_]+)'/g)?.map((item) => item.slice(1, -1));
+    expect(listed).toEqual([...IMPACT_EVENT_TYPES]);
   });
 
   it('refuses a backdated day, an unknown event and a scheme event without a scheme', async () => {
@@ -270,11 +295,18 @@ describe('impact_events: anyone can count, nobody can read rows', () => {
   });
 
   it('publishes totals, and a district or scheme count only from 5 events up', async () => {
+    // Start from the one visit and two scheme rows of the first test in this block.
+    await admin(`delete from public.impact_events`);
+    await as(
+      null,
+      `insert into public.impact_events (event_type, scheme_key, district_id) values
+        ('results_shown', null, 'virudhunagar'), ('scheme_shown', 'widow-pension', null), ('scheme_shown', 'cmchis', null)`,
+    );
     for (let i = 0; i < 4; i += 1) {
       await as(null, `insert into public.impact_events (event_type, district_id) values ('results_shown', 'ariyalur')`);
     }
     for (let i = 0; i < 4; i += 1) {
-      await as(null, `insert into public.impact_events (event_type, scheme_key, district_id) values ('scheme_shown', 'widow-pension', 'chennai')`);
+      await as(null, `insert into public.impact_events (event_type, scheme_key) values ('scheme_shown', 'widow-pension')`);
     }
     type Row = { breakdown: string; event_type: string; district_id: string | null; scheme_key: string | null; events: number };
     const read = async () =>
@@ -287,7 +319,7 @@ describe('impact_events: anyone can count, nobody can read rows', () => {
     expect(summary).toContain('total:scheme_shown:=6');
     expect(summary).toContain('scheme:scheme_shown:widow-pension=5');
     expect(summary.some((line) => line.startsWith('district:results_shown:ariyalur'))).toBe(false);
-    expect(summary.some((line) => line.startsWith('district:scheme_shown:chennai'))).toBe(false);
+    expect(summary.some((line) => line.startsWith('district:scheme_shown'))).toBe(false);
     expect(summary.some((line) => line.includes('cmchis'))).toBe(false);
 
     await as(null, `insert into public.impact_events (event_type, district_id) values ('results_shown', 'ariyalur')`);

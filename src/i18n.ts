@@ -261,6 +261,47 @@ export const copy = {
     disability: tx('Choose one, even if the answer is no.', 'பதில் இல்லை என்றாலும் ஒன்றைத் தேர்ந்தெடுங்கள்.'),
     ration: tx('Choose the ration card the family has.', 'குடும்பத்திடம் உள்ள அட்டையைத் தேர்ந்தெடுங்கள்.'),
   },
+  impactLink: tx('How much it is used', 'எவ்வளவு பயன்படுகிறது'),
+  impactTitle: tx('How much SchemeSaathi is used', 'திட்டத் துணை எவ்வளவு பயன்படுகிறது'),
+  impactIntro: tx(
+    'These are counts of screens and clicks, not of people. One family can be counted more than once, and no answers, names or devices are kept.',
+    'இவை திரைகள், சொடுக்குகளின் எண்ணிக்கை; மனிதர்களின் எண்ணிக்கை அல்ல. ஒரு குடும்பம் பலமுறை எண்ணப்படலாம். பதில்கள், பெயர்கள், கருவிகள் எதுவும் வைக்கப்படுவதில்லை.',
+  ),
+  impactCaveat: tx(
+    'Any browser can add to these counts, so read them as a rough guide, not as verified figures.',
+    'எந்த உலாவியும் இந்த எண்ணிக்கையில் சேர்க்கலாம்; ஆகவே இவற்றைச் சரிபார்த்த எண்களாக அல்ல, தோராயமான வழிகாட்டியாகப் படியுங்கள்.',
+  ),
+  impactOff: tx('Counting is not switched on in this copy of the app.', 'இந்தச் செயலிப் பதிப்பில் எண்ணுதல் இயக்கப்படவில்லை.'),
+  impactLoading: tx('Loading the counts…', 'எண்ணிக்கை ஏறுகிறது…'),
+  impactError: tx(
+    'The counts could not be loaded just now. The rest of the app still works.',
+    'இப்போது எண்ணிக்கையை ஏற்ற முடியவில்லை. செயலியின் மற்ற பகுதிகள் வேலை செய்யும்.',
+  ),
+  impactNone: tx('Nothing has been counted yet.', 'இன்னும் எதுவும் எண்ணப்படவில்லை.'),
+  impactDistricts: tx('Results shown, by district', 'மாவட்ட வாரியாகக் காட்டிய முடிவுகள்'),
+  impactOpened: tx('Official pages opened, by scheme', 'திட்ட வாரியாகத் திறந்த அரசுப் பக்கங்கள்'),
+  impactShown: tx('Shown as likely, by scheme', 'திட்ட வாரியாக "வாய்ப்பு அதிகம்" எனக் காட்டியது'),
+  impactSmall: tx(
+    'A district or scheme with fewer than 5 counts is left out, so no single family stands out.',
+    '5-க்குக் குறைவான எண்ணிக்கை உள்ள மாவட்டமோ திட்டமோ விடப்படுகிறது; எந்தக் குடும்பமும் தனியாகத் தெரியாது.',
+  ),
+  impactEvents: {
+    results_shown: tx('Results screens shown', 'காட்டிய முடிவுத் திரைகள்'),
+    scheme_shown: tx('Schemes shown as likely', '"வாய்ப்பு அதிகம்" எனக் காட்டிய திட்டங்கள்'),
+    official_opened: tx('Official pages opened', 'திறந்த அரசுப் பக்கங்கள்'),
+    checklist_printed: tx('Paper checklists printed', 'அச்சிட்ட ஆவணப் பட்டியல்கள்'),
+    result_shared: tx('Results shared', 'பகிர்ந்த முடிவுகள்'),
+    profile_saved: tx('Profiles saved', 'சேமித்த சுயவிவரங்கள்'),
+  },
+  counting: tx('Add this phone\'s visits to the counts', 'இந்தத் தொலைபேசியின் பயன்பாட்டை எண்ணிக்கையில் சேர்'),
+  countingHint: tx(
+    'Only the screen or click, the district on the results screen, and the date are sent.',
+    'திரை அல்லது சொடுக்கு, முடிவுத் திரையில் மாவட்டம், தேதி மட்டுமே அனுப்பப்படும்.',
+  ),
+  countingBrowser: tx(
+    'Your browser asks sites not to track, so this phone is never counted.',
+    'கண்காணிக்க வேண்டாம் என்று உங்கள் உலாவி கேட்கிறது; ஆகவே இந்தத் தொலைபேசி எண்ணப்படுவதில்லை.',
+  ),
   authErrors: {
     empty: tx('Enter an email and a password.', 'மின்னஞ்சல் மற்றும் கடவுச்சொல்லை எழுதுங்கள்.'),
     badEmail: tx('That email address does not look right.', 'அந்த மின்னஞ்சல் முகவரி சரியாகத் தெரியவில்லை.'),
@@ -286,6 +327,10 @@ export function t(locale: Locale, text: Localized): string {
 
 export function fieldError(locale: Locale, error: FieldError): string {
   return t(locale, copy.errors[error]);
+}
+
+export function countedBetween(locale: Locale, from: string, to: string): string {
+  return locale === 'ta' ? `${from} முதல் ${to} வரை எண்ணியது (இந்திய நேரப்படி).` : `Counted from ${from} to ${to} (India time).`;
 }
 
 export function checkEmail(locale: Locale, email: string): string {

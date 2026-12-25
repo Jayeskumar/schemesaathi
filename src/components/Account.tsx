@@ -22,6 +22,7 @@ import {
 } from '../lib/account';
 import { formProblem, type AuthProblem } from '../lib/authProblems';
 import { backendConfigured, isAuthCallback } from '../lib/backend';
+import { track } from '../lib/impact';
 
 export const PROJECT_URL = 'https://github.com/Jayeskumar/schemesaathi';
 
@@ -311,7 +312,10 @@ export function Account({ account, locale, onOpen, answers, label = '' }: Props)
       leftOut,
     });
     setMessage(t(locale, result.ok ? ui.copyKept : ui.authErrors[result.problem]));
-    if (result.ok) void account.refreshProfiles();
+    if (result.ok) {
+      track({ event_type: 'profile_saved' });
+      void account.refreshProfiles();
+    }
   }
 
   return (

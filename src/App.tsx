@@ -1,17 +1,20 @@
 import { useEffect, useMemo, useState } from 'react';
 import { schemes } from './data/schemes';
 import { CATALOG_VERSION, type Scheme } from './data/scheme';
-import { selvi } from './data/samples';
+import { selvi, selviDaughter, selviDaughterInCollege } from './data/samples';
 import type { Locale } from './data/text';
 import { draftFromAnswers, emptyDraft, problemsForStep, toAnswers, type Draft, type FieldError } from './engine/draft';
 import { matchSchemes } from './engine/match';
 import { decodeShare, encodeShare } from './engine/shareCode';
+import { resultsEvents, visitKey } from './engine/impact';
 import { draftNeedingAnswers } from './engine/privacy';
 import type { Answers } from './engine/types';
 import { copy as ui, t } from './i18n';
 import type { CloudProfile } from './lib/account';
 import { catalogSource } from './lib/catalogRemote';
 import { applyWording, isDue, readCache, refreshCatalog, writeCache } from './lib/catalogSync';
+import { beginVisit, track } from './lib/impact';
+import { Impact } from './components/Impact';
 import { forgetProfile, loadProfiles, rememberProfile, type SavedProfile } from './lib/profiles';
 import { Account, useAccount } from './components/Account';
 import { ErrorBoundary } from './components/ErrorBoundary';
@@ -36,6 +39,9 @@ function startingCopy() {
 
 type CatalogState = 'local' | 'updated' | 'unreachable';
 
+/** The demo households are never counted, so a judge or a trainer clicking them adds nothing. */
+const SAMPLE_CODES = new Set([selvi, selviDaughter, selviDaughterInCollege].map((sample) => encodeShare(sample)));
+
 function readStoredLocale(): Locale {
   try {
     return localStorage.getItem('schemesaathi.locale') === 'en' ? 'en' : 'ta';
@@ -53,7 +59,9 @@ function Shell() {
       return false;
     }
   });
-  const [screen, setScreen] = useState<'welcome' | 'questions' | 'results'>('welcome');
+  const [screen, setScreen] = useState<'welcome' | 'questions' | 'results' | 'impact'>(() =>
+    window.location.hash === '#impact' ? 'impact' : 'welcome',
+  );
   const [step, setStep] = useState(0);
   const [draft, setDraft] = useState<Draft>(emptyDraft);
   const [answers, setAnswers] = useState<Answers | null>(null);
@@ -122,6 +130,21 @@ function Shell() {
 
   const report = useMemo(() => (answers ? matchSchemes(answers) : null), [answers]);
 
+  // One count per family's results; the samples never count.
+  useEffect(() => {
+    if (screen !== 'results' || !answers || !report) {
+      beginVisit(null);
+      return;
+    }
+    const code = encodeShare(answers);
+    if (SAMPLE_CODES.has(code)) {
+      beginVisit(null);
+      return;
+    }
+    beginVisit(visitKey(code));
+    track(resultsEvents(report, answers.districtId || null));
+  }, [answers, report, screen]);
+
   function show(next: Answers) {
     window.scrollTo(0, 0);
     setAnswers(next);
@@ -169,6 +192,7 @@ function Shell() {
     try {
       if (navigator.share) {
         await navigator.share({ title: t(locale, ui.appName), url });
+        track({ event_type: 'result_shared' });
         return;
       }
     } catch (error) {
@@ -176,6 +200,7 @@ function Shell() {
     }
     try {
       await navigator.clipboard.writeText(url);
+      track({ event_type: 'result_shared' });
       setNotice(t(locale, ui.copied));
     } catch {
       window.prompt(t(locale, ui.share), url);
@@ -191,6 +216,7 @@ function Shell() {
         answers,
       });
       setProfiles(loadProfiles());
+      track({ event_type: 'profile_saved' });
       setNotice(t(locale, ui.saved));
     } catch {
       setNotice(t(locale, ui.notSaved));
@@ -291,6 +317,8 @@ function Shell() {
           </section>
         )}
 
+        {screen === 'impact' && <Impact locale={locale} />}
+
         {screen === 'questions' && questionsNote && (
           <p className="banner" role="status">
             {questionsNote}
@@ -363,6 +391,20 @@ function Shell() {
         )}
         <footer className="site">
           <p>{t(locale, ui.reviewed)}</p>
+          {screen !== 'impact' && (
+            <p className="no-print">
+              <a
+                href="#impact"
+                onClick={(event) => {
+                  event.preventDefault();
+                  window.history.replaceState(null, '', '#impact');
+                  setScreen('impact');
+                }}
+              >
+                {t(locale, ui.impactLink)}
+              </a>
+            </p>
+          )}
         </footer>
       </main>
     </>

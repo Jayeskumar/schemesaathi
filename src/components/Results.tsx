@@ -6,6 +6,7 @@ import type { Match, MatchReport } from '../engine/match';
 import { copy as ui, resultSummary, t } from '../i18n';
 import type { SavedProfile } from '../lib/profiles';
 import { SchemeCard } from './SchemeCard';
+import { track } from '../lib/impact';
 
 type Props = {
   locale: Locale;
@@ -98,7 +99,10 @@ export function Results({
           <button className="secondary" type="button" onClick={onShare}>
             {t(locale, ui.share)}
           </button>
-          <button className="secondary" type="button" onClick={() => window.print()}>
+          <button className="secondary" type="button" onClick={() => {
+              track({ event_type: 'checklist_printed' });
+              window.print();
+            }}>
             {t(locale, ui.print)}
           </button>
         </div>

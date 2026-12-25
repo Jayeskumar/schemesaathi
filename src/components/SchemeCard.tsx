@@ -5,6 +5,7 @@ import type { Match } from '../engine/match';
 import { copy as ui, t } from '../i18n';
 import { explainForScreen } from '../lib/simpleExplain';
 import { hasTamilVoice, speak, stopSpeaking } from '../lib/speech';
+import { track } from '../lib/impact';
 
 export function SchemeCard({ match, locale }: { match: Match; locale: Locale }) {
   const [open, setOpen] = useState(false);
@@ -74,7 +75,13 @@ export function SchemeCard({ match, locale }: { match: Match; locale: Locale }) 
       </p>
       {voiceNote && <p className="fine">{voiceNote}</p>}
       <div className="actions">
-        <a className="primary-link" href={scheme.applyUrl} target="_blank" rel="noreferrer">
+        <a
+          className="primary-link"
+          href={scheme.applyUrl}
+          target="_blank"
+          rel="noreferrer"
+          onClick={() => track({ event_type: 'official_opened', scheme_key: scheme.id })}
+        >
           {t(locale, ui.official)}
         </a>
         <a href={scheme.sourceUrl} target="_blank" rel="noreferrer">

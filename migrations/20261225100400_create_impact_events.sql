@@ -2,6 +2,8 @@
 --
 -- A counter with no personal data: what happened, which scheme, which district,
 -- which day. No user id, no answers, no time of day, no device or IP column.
+-- Only a "results shown" row may name a district, and it names no scheme, so
+-- no row ties a scheme (a widow pension, say) to a place.
 -- Visitors can add rows but never read them. The public Impact page reads only
 -- the totals from impact_summary(), which hides any district or scheme count
 -- below 5 so a small number cannot point at a family.
@@ -18,6 +20,9 @@ create table public.impact_events (
   day         date not null default ((now() at time zone 'Asia/Kolkata')::date),
   constraint impact_events_scheme_key_when_needed check (
     (event_type in ('scheme_shown', 'official_opened')) = (scheme_key is not null)
+  ),
+  constraint impact_events_district_only_on_results check (
+    district_id is null or event_type = 'results_shown'
   )
 );
 
