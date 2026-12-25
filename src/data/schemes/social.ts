@@ -209,8 +209,8 @@ export const socialSchemes = [
     government: 'tamil-nadu',
     headline: tx('₹1,200 a month from age 60', '60 வயதிலிருந்து மாதம் ₹1,200'),
     summary: tx(
-      'Tamil Nadu’s old-age pension for a destitute person of 60 or above. The central Indira Gandhi pension is a share of this payment when the person is on that list.',
-      '60 வயது நிரம்பிய ஆதரவற்றவருக்கான தமிழ்நாட்டு முதியோர் ஓய்வூதியம். நபர் மத்தியப் பட்டியலில் இருந்தால் இந்திரா காந்தி ஓய்வூதியம் இந்தத் தொகையின் ஒரு பங்கு.',
+      'Tamil Nadu’s old-age pension for a destitute person of 60 or above. The central old-age pension (Indira Gandhi scheme, renamed Pradhan Mantri Vridhavastha Pension Yojana in October 2026) is a share of this payment when the person is on that list.',
+      '60 வயது நிரம்பிய ஆதரவற்றவருக்கான தமிழ்நாட்டு முதியோர் ஓய்வூதியம். நபர் மத்தியப் பட்டியலில் இருந்தால் மத்திய முதியோர் ஓய்வூதியம் (இந்திரா காந்தி திட்டம், அக்டோபர் 2026இல் பிரதான் மந்திரி விருத்தாவஸ்தா பென்ஷன் யோஜனா எனப் பெயர் மாறியது) இந்தத் தொகையின் ஒரு பங்கு.',
     ),
     plain: tx(
       'From age 60, if no one can support you, ask the taluk office for ₹1,200 a month. You will not get a separate central pension on top. The Centre, where it contributes, pays a part of the same amount.',
@@ -219,8 +219,8 @@ export const socialSchemes = [
     benefits: [
       tx('₹1,200 a month for old-age pensioners in the 2026-27 policy note.', '2026-27 கொள்கைக் குறிப்பில் முதியோர் ஓய்வூதியர்களுக்கு மாதம் ₹1,200.'),
       tx(
-        'A revenue administration table shows a central share of ₹200 a month from age 60 to 79 under the Indira Gandhi National Old Age Pension, inside the state payment.',
-        'வருவாய் நிர்வாக அட்டவணை ஒன்று, 60 முதல் 79 வயது வரை இந்திரா காந்தி தேசிய முதியோர் ஓய்வூதியத்தின் கீழ் மாதம் ₹200 மத்தியப் பங்கை மாநிலத் தொகைக்குள் காட்டுகிறது.',
+        'Table 2.4 of the policy note shows the central share inside the ₹1,200: ₹200 a month from age 60 to 79 and ₹500 from age 80. The state pays the rest.',
+        'கொள்கைக் குறிப்பின் அட்டவணை 2.4, ₹1,200க்குள் உள்ள மத்தியப் பங்கைக் காட்டுகிறது: 60 முதல் 79 வயது வரை மாதம் ₹200, 80 வயதிலிருந்து ₹500. மீதியை மாநிலம் தருகிறது.',
       ),
     ],
     documents: [...pensionDocs],
@@ -231,14 +231,10 @@ export const socialSchemes = [
     ),
     sourceUrl: pensionSource,
     sourceLabel: tx(
-      'Policy Note 2026-27, section 2.11, and the Commissionerate of Revenue Administration scheme table',
-      'கொள்கைக் குறிப்பு 2026-27, பிரிவு 2.11, மற்றும் வருவாய் நிர்வாக ஆணையரகத் திட்ட அட்டவணை',
+      'Revenue and Disaster Management Policy Note 2026-27, section 2.11 and Table 2.4',
+      'வருவாய் மற்றும் பேரிடர் மேலாண்மைக் கொள்கைக் குறிப்பு 2026-27, பிரிவு 2.11, அட்டவணை 2.4',
     ),
-    certainty: 'partial',
-    uncertainty: tx(
-      'The amount the person receives, ₹1,200, is in the 2026-27 policy note. The central share after age 80 should be confirmed at the taluk, because the public table is clearest for ages 60 to 79.',
-      'நபர் பெறும் தொகை ₹1,200 என்பது 2026-27 கொள்கைக் குறிப்பில் உள்ளது. 80 வயதுக்குப் பின் மத்தியப் பங்கை வட்டாட்சியரிடம் உறுதி செய்யுங்கள். பொது அட்டவணை 60 முதல் 79 வரை தெளிவாக உள்ளது.',
-    ),
+    certainty: 'cited',
     caution: onePension,
   }),
   scheme({
