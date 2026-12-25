@@ -73,7 +73,7 @@ export const docs = {
   ),
   jobCard: doc(
     'job-card',
-    'MGNREGA job card, if you already have one. The panchayat issues it.',
+    'Rural job card (VB-G RAM G, which replaced MGNREGA), if you already have one. The panchayat issues it.',
     'வேலை அட்டை. ஏற்கெனவே இல்லை என்றால் ஊராட்சி வழங்கும்.',
   ),
 };

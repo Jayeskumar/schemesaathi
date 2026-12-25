@@ -610,8 +610,8 @@ export function matchSchemes(answers: Answers): MatchReport {
       [tx('A rural district, and age 18 or above.', 'ஒரு ஊரக மாவட்டம். வயது 18 அல்லது அதற்கு மேல்.')],
       [
         tx(
-          'Chennai is not treated as rural. Ask the panchayat for a job card. This app does not print this year’s wage.',
-          'சென்னை ஊரகமாக எடுத்துக்கொள்ளப்படவில்லை. வேலை அட்டைக்கு ஊராட்சியில் கேளுங்கள். இந்த ஆண்டு கூலியை இந்தச் செயலி எழுதவில்லை.',
+          'Chennai is not treated as rural. From 1 July 2026 the guarantee is up to 125 days under VB-G RAM G. Ask the panchayat for a job card. This app does not print this year’s wage.',
+          'சென்னை ஊரகமாக எடுத்துக்கொள்ளப்படவில்லை. 1 ஜூலை 2026 முதல் வி.பி.-ஜி ராம் ஜி திட்டத்தில் 125 நாள் வரை வேலை உறுதி. வேலை அட்டைக்கு ஊராட்சியில் கேளுங்கள். இந்த ஆண்டு கூலியை இந்தச் செயலி எழுதவில்லை.',
         ),
       ],
     );

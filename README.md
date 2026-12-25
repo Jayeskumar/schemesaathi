@@ -125,9 +125,9 @@ Thirty-eight schemes, grouped as health, pensions, women and girls, school meals
 - [Revenue policy note 2026-27](https://cms.tn.gov.in/cms_migrated/document/docfiles/revenue_e_pn_2026_27.pdf) for pensions, family relief, and the farmers’ security scheme
 - [Social Welfare citizen’s charter 2025](https://cms.tn.gov.in/cms_migrated/document/docfiles/swwe_e_cc_2025_26.pdf) for Pudhumai Penn, Tamizh Pudhalvan, the breakfast scheme, and the girl-child deposit
 - [PM-KISAN revised guidelines](https://pmkisan.gov.in/Documents/RevisedPM-KISANOperationalGuidelines(English).pdf)
-- [National Scholarship Portal](https://scholarships.gov.in/), [PM Vishwakarma](https://pmvishwakarma.gov.in/Home/HowToRegister), [MGNREGA](https://nrega.nic.in/), [PMAY-G](https://pmayg.dord.gov.in/)
+- [National Scholarship Portal](https://scholarships.gov.in/), [PM Vishwakarma](https://pmvishwakarma.gov.in/Home/HowToRegister), [VB-G RAM G, which replaced MGNREGA](https://vbgramg.dord.gov.in/), [PMAY-G](https://pmayg.dord.gov.in/)
 
-Amounts that move (crop-insurance seasons, the MGNREGA wage, insurance premiums, the Sukanya interest rate) are marked partial or omitted on purpose. A GitHub Actions job (`.github/workflows/source-links.yml`) checks every official link each Monday and opens an issue when one is clearly broken.
+Amounts that move (crop-insurance seasons, the rural job-guarantee wage, insurance premiums, the Sukanya interest rate) are marked partial or omitted on purpose. A GitHub Actions job (`.github/workflows/source-links.yml`) checks every official link each Monday and opens an issue when one is clearly broken.
 
 ## Cost
 

@@ -86,43 +86,50 @@ export const workSchemes = [
   }),
   scheme({
     id: 'mgnrega',
-    name: tx('MGNREGA', 'மகாத்மா காந்தி தேசிய ஊரக வேலை உறுதித் திட்டம்'),
+    name: tx(
+      'VB-G RAM G rural job guarantee (replaced MGNREGA)',
+      'வி.பி.-ஜி ராம் ஜி ஊரக வேலை உறுதித் திட்டம் (முன்பு 100 நாள் வேலைத் திட்டம்)',
+    ),
     category: 'livelihood',
     benefitKind: 'wage',
     government: 'central',
     headline: tx(
-      'Up to 100 days of wage work a year for a rural household',
-      'ஒரு ஊரகக் குடும்பத்துக்கு ஆண்டுக்கு 100 நாள் வரை கூலி வேலை',
+      'Up to 125 days of wage work a year for a rural household',
+      'ஒரு ஊரகக் குடும்பத்துக்கு ஆண்டுக்கு 125 நாள் வரை கூலி வேலை',
     ),
     summary: tx(
-      'A legal guarantee of wage employment for rural households that ask for work. The daily wage is notified each year.',
-      'வேலை கேட்கும் ஊரகக் குடும்பங்களுக்குக் கூலி வேலையின் சட்ட உறுதி. நாள் கூலி ஒவ்வொரு ஆண்டும் அறிவிக்கப்படும்.',
+      'From 1 July 2026 this law replaced MGNREGA in Tamil Nadu. It guarantees wage work to rural households that ask for it. The daily wage is notified separately.',
+      '1 ஜூலை 2026 முதல் தமிழ்நாட்டில் இந்தச் சட்டம் மகாத்மா காந்தி ஊரக வேலை உறுதித் திட்டத்துக்குப் பதிலாக வந்தது. வேலை கேட்கும் ஊரகக் குடும்பங்களுக்குக் கூலி வேலையை உறுதி செய்கிறது. நாள் கூலி தனியாக அறிவிக்கப்படும்.',
     ),
     plain: tx(
-      'If you live in a village, the panchayat can give your household a job card. You can then ask for work. The law speaks of 100 days a year. This app does not print this year’s Tamil Nadu wage, because that number is notified separately and a wrong wage is a real harm. Read it on nrega.nic.in or on the panchayat notice board.',
-      'நீங்கள் கிராமத்தில் வாழ்ந்தால் ஊராட்சி உங்கள் குடும்பத்துக்கு வேலை அட்டை தரலாம். பிறகு வேலை கேட்கலாம். சட்டம் ஆண்டுக்கு 100 நாட்களைச் சொல்கிறது. இந்த ஆண்டு தமிழ்நாட்டுக் கூலியை இந்தச் செயலி எழுதவில்லை. அந்த எண் தனியாக அறிவிக்கப்படும். தவறான கூலி உண்மையான தீங்கு. அதை nrega.nic.in இல் அல்லது ஊராட்சி அறிவிப்புப் பலகையில் படியுங்கள்.',
+      'If you live in a village, the panchayat can give your household a job card. You can then ask for work. The new law speaks of 125 days a year, up from 100. No work is taken up during notified peak farm seasons, up to 60 days a year. This app does not print this year’s Tamil Nadu wage, because a wrong wage is a real harm. Read it on the panchayat notice board or the official portal.',
+      'நீங்கள் கிராமத்தில் வாழ்ந்தால் ஊராட்சி உங்கள் குடும்பத்துக்கு வேலை அட்டை தரலாம். பிறகு வேலை கேட்கலாம். புதிய சட்டம் ஆண்டுக்கு 125 நாட்களைச் சொல்கிறது. முன்பு இது 100 நாள். அறிவிக்கப்பட்ட விவசாய உச்சப் பருவங்களில், ஆண்டுக்கு 60 நாள் வரை, வேலை எடுக்கப்படாது. தவறான கூலி உண்மையான தீங்கு என்பதால் இந்த ஆண்டு தமிழ்நாட்டுக் கூலியை இந்தச் செயலி எழுதவில்லை. அதை ஊராட்சி அறிவிப்புப் பலகையில் அல்லது அதிகாரப்பூர்வ இணையதளத்தில் படியுங்கள்.',
     ),
     benefits: [
       tx(
-        'Up to 100 days of unskilled manual work per household per year, at the notified state wage, for rural households.',
-        'ஊரகக் குடும்பங்களுக்கு ஆண்டுக்கு குடும்பத்துக்கு 100 நாள் வரை பயிற்சி இல்லாத உடல் உழைப்பு. அறிவிக்கப்பட்ட மாநிலக் கூலியில்.',
+        'Up to 125 days of unskilled manual work per rural household in each financial year, at the notified wage. The Tamil Nadu 2026-27 rural development policy note says the scheme started in the state on 1 July 2026.',
+        'ஒவ்வொரு நிதியாண்டும் ஒரு ஊரகக் குடும்பத்துக்கு 125 நாள் வரை பயிற்சி தேவையில்லாத உடல் உழைப்பு, அறிவிக்கப்பட்ட கூலியில். இத்திட்டம் 1 ஜூலை 2026 அன்று மாநிலத்தில் தொடங்கியது என்று தமிழ்நாடு 2026-27 ஊரக வளர்ச்சிக் கொள்கைக் குறிப்பு சொல்கிறது.',
+      ),
+      tx(
+        'If work is not given after you ask, an unemployment allowance is payable. The government notifies up to 60 days a year in peak sowing and harvest seasons when no work is taken up.',
+        'வேலை கேட்ட பின் தரப்படவில்லை என்றால் வேலையில்லாப் படி வழங்கப்பட வேண்டும். விதைப்பு, அறுவடை உச்சப் பருவங்களில் ஆண்டுக்கு 60 நாள் வரை வேலை எடுக்கப்படாது என்று அரசு அறிவிக்கும்.',
       ),
     ],
     documents: [docs.aadhaar, docs.ration, docs.bank, docs.photo, docs.jobCard],
-    applyUrl: 'https://nrega.nic.in/',
+    applyUrl: 'https://vbgramg.dord.gov.in/',
     whereToGo: tx(
       'The gram panchayat. Ask for a job card, then submit a written application for work and keep the receipt.',
       'கிராம ஊராட்சி. வேலை அட்டை கேளுங்கள். பிறகு வேலைக்கு எழுத்து விண்ணப்பம் கொடுத்து, ரசீதை வைத்திருங்கள்.',
     ),
-    sourceUrl: 'https://nrega.nic.in/',
+    sourceUrl: 'https://cms.tn.gov.in/cms_migrated/document/docfiles/rd_e_pn_2026_27.pdf',
     sourceLabel: tx(
-      'Mahatma Gandhi NREGA portal. The current Tamil Nadu wage is published there.',
-      'மகாத்மா காந்தி தேசிய ஊரக வேலைவாய்ப்பு இணையதளம். நடப்பு தமிழ்நாட்டுக் கூலி அங்கே வெளியிடப்படும்.',
+      'Tamil Nadu Rural Development and Panchayat Raj Department, Policy Note 2026-27, sections 4.3 and 5.8 (VB-G RAM G)',
+      'தமிழ்நாடு ஊரக வளர்ச்சி மற்றும் ஊராட்சித் துறை, கொள்கைக் குறிப்பு 2026-27, பிரிவுகள் 4.3, 5.8 (வி.பி.-ஜி ராம் ஜி)',
     ),
     certainty: 'partial',
     uncertainty: tx(
-      'The 100-day guarantee is the Act. The rupee wage is omitted here until you read the current notification.',
-      '100 நாள் உறுதி சட்டம். நடப்பு அறிவிப்பை நீங்கள் படிக்கும் வரை ரூபாய் கூலி இங்கே விடப்பட்டுள்ளது.',
+      'The 125-day guarantee is in the new Act, in force from 1 July 2026. The rupee wage is omitted here until you read the current notification.',
+      '125 நாள் உறுதி 1 ஜூலை 2026 முதல் நடைமுறையிலுள்ள புதிய சட்டத்தில் உள்ளது. நடப்பு அறிவிப்பை நீங்கள் படிக்கும் வரை ரூபாய் கூலி இங்கே விடப்பட்டுள்ளது.',
     ),
   }),
   scheme({

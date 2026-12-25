@@ -119,6 +119,19 @@ describe('edges', () => {
     expect(all).not.toContain('mgnrega');
   });
 
+  it('describes rural work as the 125-day VB-G RAM G guarantee, not the old 100 days', () => {
+    const match = matchSchemes(selvi).matches.find((item) => item.scheme.id === 'mgnrega');
+    expect(match?.level).toBe('likely');
+    const card = match!.scheme;
+    expect(card.headline.en).toContain('125 days');
+    expect(card.applyUrl).toBe('https://vbgramg.dord.gov.in/');
+    const text = [card.headline, card.summary, card.plain, ...card.benefits, ...match!.caveats]
+      .map((line) => `${line.en} ${line.ta}`)
+      .join(' ');
+    expect(text).toContain('125');
+    expect(text).not.toMatch(/100 days a year|100 நாள் வரை/);
+  });
+
   it('does not offer MGNREGA inside Chennai', () => {
     const all = matchIds(matchSchemes(withAnswers({ districtId: 'chennai', gender: 'man', flags: { widow: false } })));
     expect(all).not.toContain('mgnrega');
