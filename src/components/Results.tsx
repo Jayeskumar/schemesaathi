@@ -106,6 +106,7 @@ export function Results({
             {t(locale, ui.print)}
           </button>
         </div>
+        <p className="fine no-print">{t(locale, ui.shareWarning)}</p>
       </section>
 
       <section className="panel no-print">

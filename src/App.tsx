@@ -5,7 +5,7 @@ import { selvi, selviDaughter, selviDaughterInCollege } from './data/samples';
 import type { Locale } from './data/text';
 import { draftFromAnswers, emptyDraft, problemsForStep, toAnswers, type Draft, type FieldError } from './engine/draft';
 import { matchSchemes } from './engine/match';
-import { decodeShare, encodeShare } from './engine/shareCode';
+import { encodeShare } from './engine/shareCode';
 import { resultsEvents, visitKey } from './engine/impact';
 import { draftNeedingAnswers } from './engine/privacy';
 import type { Answers } from './engine/types';
@@ -15,6 +15,7 @@ import { catalogSource } from './lib/catalogRemote';
 import { applyWording, isDue, readCache, refreshCatalog, writeCache } from './lib/catalogSync';
 import { beginVisit, track } from './lib/impact';
 import { Impact } from './components/Impact';
+import { addressWithoutAnswers, answersFromHash, readCurrent, rememberCurrent, wipePhone } from './lib/onPhone';
 import { forgetProfile, loadProfiles, rememberProfile, type SavedProfile } from './lib/profiles';
 import { Account, useAccount } from './components/Account';
 import { ErrorBoundary } from './components/ErrorBoundary';
@@ -48,6 +49,43 @@ function readStoredLocale(): Locale {
   } catch {
     return 'ta';
   }
+}
+
+function WipePhone({ locale, onWipe }: { locale: Locale; onWipe: () => Promise<void> }) {
+  const [confirming, setConfirming] = useState(false);
+  const [busy, setBusy] = useState(false);
+  if (!confirming) {
+    return (
+      <p className="no-print">
+        <button className="ghost" type="button" onClick={() => setConfirming(true)}>
+          {t(locale, ui.wipe)}
+        </button>
+      </p>
+    );
+  }
+  return (
+    <div className="panel stack no-print" role="group" aria-labelledby="wipe-title">
+      <h2 id="wipe-title">{t(locale, ui.wipe)}</h2>
+      <p>{t(locale, ui.wipeBody)}</p>
+      <button
+        className="danger"
+        type="button"
+        disabled={busy}
+        onClick={() => {
+          setBusy(true);
+          void onWipe().then(() => {
+            setBusy(false);
+            setConfirming(false);
+          });
+        }}
+      >
+        {t(locale, ui.wipeConfirm)}
+      </button>
+      <button className="ghost" type="button" onClick={() => setConfirming(false)}>
+        {t(locale, ui.cancel)}
+      </button>
+    </div>
+  );
 }
 
 function useOnline(): boolean {
@@ -106,14 +144,15 @@ function Shell() {
 
   useEffect(() => {
     setProfiles(loadProfiles());
-    const hash = window.location.hash;
-    if (hash.startsWith('#s=')) {
-      const decoded = decodeShare(decodeURIComponent(hash.slice(3)));
-      if (decoded) {
-        setAnswers(decoded);
-        setDraft(draftFromAnswers(decoded));
-        setScreen('results');
-      }
+    // A shared link opens its results, then the answers leave the address bar.
+    const shared = answersFromHash(window.location.hash);
+    if (window.location.hash.startsWith('#s=')) window.history.replaceState(null, '', addressWithoutAnswers(window.location));
+    const restored = shared ?? (window.location.hash === '#impact' ? null : readCurrent());
+    if (restored) {
+      rememberCurrent(restored);
+      setAnswers(restored);
+      setDraft(draftFromAnswers(restored));
+      setScreen('results');
     }
   }, []);
 
@@ -166,8 +205,34 @@ function Shell() {
     setDraft(draftFromAnswers(next));
     setScreen('results');
     setNotice(null);
-    const share = encodeShare(next);
-    window.history.replaceState(null, '', `#s=${encodeURIComponent(share)}`);
+    rememberCurrent(next);
+  }
+
+  function goHome() {
+    rememberCurrent(null);
+    setScreen('welcome');
+    window.history.replaceState(null, '', addressWithoutAnswers(window.location));
+  }
+
+  async function wipe() {
+    if (account.status.kind === 'signed-in') {
+      await Promise.race([account.signOut(), new Promise((resolve) => window.setTimeout(resolve, 5000))]);
+    }
+    try {
+      wipePhone(window.localStorage, window.sessionStorage);
+    } catch {
+      /* storage blocked: nothing was kept */
+    }
+    setProfiles([]);
+    setAnswers(null);
+    setDraft(emptyDraft());
+    setStep(0);
+    setErrors([]);
+    setQuestionsNote(null);
+    setScreen('welcome');
+    window.history.replaceState(null, '', window.location.pathname);
+    window.scrollTo(0, 0);
+    setNotice(t(locale, ui.wiped));
   }
 
   /** A profile from the account: ask again for any sensitive answer that was not kept. */
@@ -308,6 +373,11 @@ function Shell() {
                 {t(locale, ui.sampleSee)}
               </button>
             </div>
+            {notice && screen === 'welcome' && (
+              <p className="banner" role="status">
+                {notice}
+              </p>
+            )}
             <p className="panel">{t(locale, ui.freeApply)}</p>
             {profiles.length > 0 && (
               <section className="panel">
@@ -380,7 +450,7 @@ function Shell() {
               setStep(0);
               setErrors([]);
               setScreen('questions');
-              window.history.replaceState(null, '', window.location.pathname);
+              rememberCurrent(null);
             }}
             onSave={save}
             onOpen={(profile) => show(profile.answers)}
@@ -400,10 +470,7 @@ function Shell() {
             <button
               className="ghost"
               type="button"
-              onClick={() => {
-                setScreen('welcome');
-                window.history.replaceState(null, '', window.location.pathname);
-              }}
+              onClick={goHome}
             >
               {t(locale, ui.backHome)}
             </button>
@@ -411,6 +478,7 @@ function Shell() {
         )}
         <footer className="site">
           <p>{t(locale, ui.reviewed)}</p>
+          <WipePhone locale={locale} onWipe={wipe} />
           {screen !== 'impact' && (
             <p className="no-print">
               <a

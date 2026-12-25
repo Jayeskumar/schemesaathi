@@ -265,6 +265,17 @@ export const copy = {
     'No internet right now. Questions, results and the paper checklist still work; the account and the counts wait for the signal.',
     'இப்போது இணையம் இல்லை. கேள்விகள், முடிவுகள், ஆவணப் பட்டியல் வேலை செய்யும்; கணக்கும் எண்ணிக்கையும் இணையம் வரும்வரை காத்திருக்கும்.',
   ),
+  shareWarning: tx(
+    'The link carries the answers. Anyone who has it can see them, so send it only to someone you trust.',
+    'இணைப்பில் பதில்கள் உள்ளன. அது யாரிடம் இருந்தாலும் பார்க்கலாம்; நம்பிக்கையானவருக்கு மட்டும் அனுப்புங்கள்.',
+  ),
+  wipe: tx('Delete everything on this phone', 'இந்தத் தொலைபேசியில் உள்ள அனைத்தையும் நீக்கு'),
+  wipeBody: tx(
+    'This removes saved families, the answers on screen, the account sign-in and the counting choice from this phone. Language and text size stay. Profiles kept in an account stay there: delete them from the account first.',
+    'சேமித்த குடும்பங்கள், திரையில் உள்ள பதில்கள், கணக்கு உள்நுழைவு, எண்ணுதல் தேர்வு ஆகியவை இந்தத் தொலைபேசியிலிருந்து நீக்கப்படும். மொழியும் எழுத்து அளவும் அப்படியே இருக்கும். கணக்கில் வைத்த சுயவிவரங்கள் அங்கேயே இருக்கும்: முதலில் அவற்றைக் கணக்கிலிருந்து நீக்குங்கள்.',
+  ),
+  wipeConfirm: tx('Yes, delete everything on this phone', 'ஆம், இந்தத் தொலைபேசியில் உள்ள அனைத்தையும் நீக்கு'),
+  wiped: tx('Everything this app kept on this phone is gone.', 'இந்தச் செயலி இந்தத் தொலைபேசியில் வைத்திருந்த அனைத்தும் நீக்கப்பட்டன.'),
   impactLink: tx('How much it is used', 'எவ்வளவு பயன்படுகிறது'),
   impactTitle: tx('How much SchemeSaathi is used', 'திட்டத் துணை எவ்வளவு பயன்படுகிறது'),
   impactIntro: tx(
