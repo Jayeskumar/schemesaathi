@@ -277,6 +277,7 @@ function CloudList({
         {t(locale, ui.closeAccount)}{' '}
         <a href={PROJECT_URL} target="_blank" rel="noreferrer">
           {t(locale, ui.projectPage)}
+          <span className="sr-only"> ({t(locale, ui.newTab)})</span>
         </a>
       </p>
     </div>

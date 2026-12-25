@@ -83,9 +83,11 @@ export function SchemeCard({ match, locale }: { match: Match; locale: Locale }) 
           onClick={() => track({ event_type: 'official_opened', scheme_key: scheme.id })}
         >
           {t(locale, ui.official)}
+          <span className="sr-only"> ({t(locale, ui.newTab)})</span>
         </a>
         <a href={scheme.sourceUrl} target="_blank" rel="noreferrer">
           {pick(locale, scheme.sourceLabel)}
+          <span className="sr-only"> ({t(locale, ui.newTab)})</span>
         </a>
         <button type="button" onClick={() => setOpen((value) => !value)} aria-expanded={open}>
           {t(locale, open ? ui.hideSimpler : ui.simpler)}

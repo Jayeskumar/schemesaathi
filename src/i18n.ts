@@ -265,6 +265,8 @@ export const copy = {
     'No internet right now. Questions, results and the paper checklist still work; the account and the counts wait for the signal.',
     'இப்போது இணையம் இல்லை. கேள்விகள், முடிவுகள், ஆவணப் பட்டியல் வேலை செய்யும்; கணக்கும் எண்ணிக்கையும் இணையம் வரும்வரை காத்திருக்கும்.',
   ),
+  filterBy: tx('Show schemes by type', 'வகைப்படி திட்டங்களைக் காட்டு'),
+  newTab: tx('opens in a new tab', 'புதிய தாவலில் திறக்கும்'),
   shareWarning: tx(
     'The link carries the answers. Anyone who has it can see them, so send it only to someone you trust.',
     'இணைப்பில் பதில்கள் உள்ளன. அது யாரிடம் இருந்தாலும் பார்க்கலாம்; நம்பிக்கையானவருக்கு மட்டும் அனுப்புங்கள்.',

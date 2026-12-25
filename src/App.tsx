@@ -1,4 +1,4 @@
-import { useEffect, useMemo, useState } from 'react';
+import { useEffect, useMemo, useRef, useState } from 'react';
 import { schemes } from './data/schemes';
 import { CATALOG_VERSION, type Scheme } from './data/scheme';
 import { selvi, selviDaughter, selviDaughterInCollege } from './data/samples';
@@ -131,6 +131,21 @@ function Shell() {
     window.scrollTo(0, 0);
   }, [screen, step]);
 
+  // After a screen change (not on first load), move focus to the new screen's
+  // heading so a screen reader announces it. The questions focus their own.
+  const firstScreen = useRef(true);
+  useEffect(() => {
+    if (firstScreen.current) {
+      firstScreen.current = false;
+      return;
+    }
+    if (screen === 'questions') return;
+    const heading = document.querySelector<HTMLElement>('#main h2');
+    if (!heading) return;
+    heading.tabIndex = -1;
+    heading.focus({ preventScroll: true });
+  }, [screen]);
+
   useEffect(() => {
     document.documentElement.lang = locale;
     document.documentElement.dataset.text = large ? 'large' : 'normal';
@@ -154,6 +169,15 @@ function Shell() {
       setDraft(draftFromAnswers(restored));
       setScreen('results');
     }
+  }, []);
+
+  // A link to #impact (from another page, or typed) opens the counts.
+  useEffect(() => {
+    const onHash = () => {
+      if (window.location.hash === '#impact') setScreen('impact');
+    };
+    window.addEventListener('hashchange', onHash);
+    return () => window.removeEventListener('hashchange', onHash);
   }, []);
 
   // The daily wording check runs only once someone reaches their results.
@@ -320,10 +344,10 @@ function Shell() {
             </div>
             <div className="tools">
               <div className="lang" role="group" aria-label={locale === 'ta' ? 'மொழி' : 'Language'}>
-                <button type="button" aria-pressed={locale === 'ta'} onClick={() => setLocale('ta')}>
+                <button type="button" lang="ta" aria-pressed={locale === 'ta'} onClick={() => setLocale('ta')}>
                   தமிழ்
                 </button>
-                <button type="button" aria-pressed={locale === 'en'} onClick={() => setLocale('en')}>
+                <button type="button" lang="en" aria-pressed={locale === 'en'} onClick={() => setLocale('en')}>
                   English
                 </button>
               </div>

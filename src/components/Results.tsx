@@ -69,7 +69,7 @@ export function Results({
           {pick(locale, note)}
         </p>
       ))}
-      <div className="chips" role="tablist">
+      <div className="chips no-print" role="group" aria-label={t(locale, ui.filterBy)}>
         <button type="button" aria-pressed={filter === 'all'} onClick={() => setFilter('all')}>
           {t(locale, ui.filterAll)}
         </button>

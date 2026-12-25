@@ -39,6 +39,7 @@ function Choice<T extends string>({
 export function Questions({ locale, step, draft, errors, onChange, onBack, onNext }: Props) {
   const heading = useRef<HTMLHeadingElement>(null);
   const errorId = useId();
+  const groupId = useId();
   const liveErrors = errors.filter((error) => problemsForStep(draft, step).includes(error));
 
   useEffect(() => {
@@ -110,8 +111,10 @@ export function Questions({ locale, step, draft, errors, onChange, onBack, onNex
             />
             <span className="hint">{t(locale, ui.ageHint)}</span>
           </label>
-          <div>
-            <p className="field">{t(locale, ui.gender)}</p>
+          <div role="group" aria-labelledby={`${groupId}-gender`}>
+            <p className="field" id={`${groupId}-gender`}>
+              {t(locale, ui.gender)}
+            </p>
             <div className="choices two">
               {(
                 [
@@ -136,8 +139,10 @@ export function Questions({ locale, step, draft, errors, onChange, onBack, onNex
 
       {step === 1 && (
         <div className="stack">
-          <div>
-            <p className="field">{t(locale, ui.occupation)}</p>
+          <div role="group" aria-labelledby={`${groupId}-occupation`}>
+            <p className="field" id={`${groupId}-occupation`}>
+              {t(locale, ui.occupation)}
+            </p>
             <div className="choices two">
               {(
                 [
@@ -163,8 +168,10 @@ export function Questions({ locale, step, draft, errors, onChange, onBack, onNex
               ))}
             </div>
           </div>
-          <div>
-            <p className="field">{t(locale, ui.income)}</p>
+          <div role="group" aria-labelledby={`${groupId}-income`}>
+            <p className="field" id={`${groupId}-income`}>
+              {t(locale, ui.income)}
+            </p>
             <p className="hint">{t(locale, ui.incomeHint)}</p>
             <div className="choices">
               {(
@@ -191,7 +198,7 @@ export function Questions({ locale, step, draft, errors, onChange, onBack, onNex
 
       {step === 2 && (
         <div className="stack">
-          <div className="choices">
+          <div className="choices" role="group" aria-label={t(locale, ui.student)}>
             {(
               [
                 ['none', ui.notStudent],
@@ -223,8 +230,10 @@ export function Questions({ locale, step, draft, errors, onChange, onBack, onNex
 
       {step === 3 && (
         <div className="stack">
-          <p className="hint">{t(locale, ui.situations)}</p>
-          <div className="checks">
+          <p className="hint" id={`${groupId}-situations`}>
+            {t(locale, ui.situations)}
+          </p>
+          <div className="checks" role="group" aria-labelledby={`${groupId}-situations`}>
             {(
               [
                 ['pregnant', ui.pregnant],
@@ -256,8 +265,10 @@ export function Questions({ locale, step, draft, errors, onChange, onBack, onNex
               </button>
             )}
           </div>
-          <div>
-            <p className="field">{t(locale, ui.disability)}</p>
+          <div role="group" aria-labelledby={`${groupId}-disability`}>
+            <p className="field" id={`${groupId}-disability`}>
+              {t(locale, ui.disability)}
+            </p>
             <div className="choices">
               {(
                 [
@@ -276,8 +287,10 @@ export function Questions({ locale, step, draft, errors, onChange, onBack, onNex
               ))}
             </div>
           </div>
-          <div>
-            <p className="field">{t(locale, ui.ration)}</p>
+          <div role="group" aria-labelledby={`${groupId}-ration`}>
+            <p className="field" id={`${groupId}-ration`}>
+              {t(locale, ui.ration)}
+            </p>
             <div className="choices">
               {(
                 [
@@ -297,8 +310,10 @@ export function Questions({ locale, step, draft, errors, onChange, onBack, onNex
               ))}
             </div>
           </div>
-          <div>
-            <p className="field">{t(locale, ui.community)}</p>
+          <div role="group" aria-labelledby={`${groupId}-community`}>
+            <p className="field" id={`${groupId}-community`}>
+              {t(locale, ui.community)}
+            </p>
             <p className="hint">{t(locale, ui.communityHint)}</p>
             <div className="choices two">
               {(
