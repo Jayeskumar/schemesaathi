@@ -374,10 +374,10 @@ export const socialSchemes = [
       ),
     ],
     documents: [docs.death, docs.legalHeir, docs.aadhaar, docs.bpl, docs.bank],
-    applyUrl: 'https://nsap.nic.in/',
+    applyUrl: 'https://nsap.dord.gov.in/',
     whereToGo: tx(
-      'The taluk or village administrative officer. Ask about the National Family Benefit and the distress or accident relief in the revenue department.',
-      'வட்டாட்சியர் அல்லது கிராம நிர்வாக அலுவலர். தேசிய குடும்ப நலன் மற்றும் வருவாய்த் துறையின் துயர அல்லது விபத்து நிவாரணம் பற்றிக் கேளுங்கள்.',
+      'The taluk or village administrative officer. Ask about the National Family Benefit (renamed Pradhan Mantri Parivar Labh Yojana in October 2026) and the distress or accident relief in the revenue department.',
+      'வட்டாட்சியர் அல்லது கிராம நிர்வாக அலுவலர். தேசிய குடும்ப நலன் (அக்டோபர் 2026இல் பிரதான் மந்திரி பரிவார் லாப் யோஜனா எனப் பெயர் மாறியது) மற்றும் வருவாய்த் துறையின் துயர அல்லது விபத்து நிவாரணம் பற்றிக் கேளுங்கள்.',
     ),
     sourceUrl: pensionSource,
     sourceLabel: tx(
