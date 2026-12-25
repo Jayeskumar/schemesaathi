@@ -64,6 +64,14 @@ describe('Selvi, a widowed agricultural labourer in Virudhunagar', () => {
     expect(report.notes.some((note) => note.en.includes('Magalir Urimai'))).toBe(true);
   });
 
+  it('does not claim every pension family is shut out of Magalir Urimai', () => {
+    const note = report.notes.find((item) => item.en.includes('Magalir Urimai'));
+    expect(note?.en).toContain('another woman who is not the pensioner can still apply');
+    expect(note?.en).not.toContain('Families who already receive a social security pension are excluded');
+    const kmut = schemes.find((item) => item.id === 'kmut');
+    expect(kmut?.plain.en).toContain('not the pensioner');
+  });
+
   it('keeps the girl-child deposit as something to check, not as cash in hand', () => {
     expect(all).toContain('girl-child-protection');
     expect(likely).not.toContain('girl-child-protection');

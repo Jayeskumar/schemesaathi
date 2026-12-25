@@ -387,8 +387,8 @@ export function matchSchemes(answers: Answers): MatchReport {
       if (pensionLikely) {
         notes.push(
           tx(
-            'Kalaignar Magalir Urimai Thogai is not listed. Families who already receive a social security pension are excluded from that ₹1,000.',
-            'கலைஞர் மகளிர் உரிமைத் தொகை பட்டியலில் இல்லை. ஏற்கெனவே சமூகப் பாதுகாப்பு ஓய்வூதியம் பெறும் குடும்பங்கள் அந்த ₹1,000லிருந்து விலக்கப்படுகின்றன.',
+            'Kalaignar Magalir Urimai Thogai is not listed. A woman who receives a social security pension cannot also get that ₹1,000. In an old-age or disability pension family, another woman who is not the pensioner can still apply.',
+            'கலைஞர் மகளிர் உரிமைத் தொகை பட்டியலில் இல்லை. சமூகப் பாதுகாப்பு ஓய்வூதியம் பெறும் பெண் அந்த ₹1,000ஐயும் சேர்த்துப் பெற முடியாது. முதியோர் அல்லது மாற்றுத்திறனாளி ஓய்வூதியக் குடும்பத்தில், ஓய்வூதியம் பெறாத வேறு பெண் விண்ணப்பிக்கலாம்.',
           ),
         );
       } else {
@@ -410,8 +410,8 @@ export function matchSchemes(answers: Answers): MatchReport {
             ...(pensionShown
               ? [
                   tx(
-                    'If the pension is actually sanctioned, this ₹1,000 stops. The rules exclude pension families.',
-                    'ஓய்வூதியம் உண்மையில் வழங்கப்பட்டால் இந்த ₹1,000 நிற்கும். விதிகள் ஓய்வூதியக் குடும்பங்களை விலக்குகின்றன.',
+                    'If your pension is actually sanctioned, this ₹1,000 stops. The same woman cannot get both.',
+                    'உங்கள் ஓய்வூதியம் உண்மையில் வழங்கப்பட்டால் இந்த ₹1,000 நிற்கும். ஒரே பெண் இரண்டையும் பெற முடியாது.',
                   ),
                 ]
               : []),

@@ -24,8 +24,8 @@ export const socialSchemes = [
       'வருமானம், நிலம், மின்சார அளவு ஆகியவற்றுக்குள் வரும் குடும்பத்தில் ஒரு தகுதியான பெண்ணுக்கு மாதப் பணம்.',
     ),
     plain: tx(
-      'One woman in the family, aged 21 or above, can receive ₹1,000 a month if the family’s yearly income is below ₹2.5 lakh, the land is within the limit, and the house uses under 3,600 units of electricity a year. Families who already get a social security pension are not included.',
-      'குடும்பத்தில் 21 வயது நிரம்பிய ஒரு பெண் மாதம் ₹1,000 பெறலாம். குடும்ப ஆண்டு வருமானம் ₹2.5 இலட்சத்துக்குக் கீழ் இருக்க வேண்டும். நிலம் வரம்புக்குள் இருக்க வேண்டும். வீட்டு மின்சாரம் ஆண்டுக்கு 3,600 யூனிட்டுக்குள் இருக்க வேண்டும். ஏற்கெனவே சமூகப் பாதுகாப்பு ஓய்வூதியம் பெறும் குடும்பங்கள் இதில் சேராது.',
+      'One woman in the family, aged 21 or above, can receive ₹1,000 a month if the family’s yearly income is below ₹2.5 lakh, the land is within the limit, and the house uses under 3,600 units of electricity a year. Families already on a social security pension are usually left out. But if the family’s pension is an old-age pension (national old-age scheme, farmers’ security scheme or a workers’ welfare board) or a Revenue Department disability pension, another eligible woman who is not the pensioner can still apply.',
+      'குடும்பத்தில் 21 வயது நிரம்பிய ஒரு பெண் மாதம் ₹1,000 பெறலாம். குடும்ப ஆண்டு வருமானம் ₹2.5 இலட்சத்துக்குக் கீழ் இருக்க வேண்டும். நிலம் வரம்புக்குள் இருக்க வேண்டும். வீட்டு மின்சாரம் ஆண்டுக்கு 3,600 யூனிட்டுக்குள் இருக்க வேண்டும். ஏற்கெனவே சமூகப் பாதுகாப்பு ஓய்வூதியம் பெறும் குடும்பங்கள் பொதுவாக இதில் சேராது. ஆனால் அந்த ஓய்வூதியம் முதியோர் ஓய்வூதியம் (தேசிய முதியோர் திட்டம், உழவர் பாதுகாப்புத் திட்டம், அல்லது தொழிலாளர் நல வாரியம்) அல்லது வருவாய்த் துறை மாற்றுத்திறனாளி ஓய்வூதியம் என்றால், ஓய்வூதியம் பெறாத, தகுதியுள்ள வேறு பெண் விண்ணப்பிக்கலாம்.',
     ),
     benefits: [
       tx('₹1,000 credited each month to the woman’s bank account.', 'பெண்ணின் வங்கிக் கணக்கில் ஒவ்வொரு மாதமும் ₹1,000.'),
@@ -51,8 +51,8 @@ export const socialSchemes = [
       'அதிக மாதத் தொகை பேசப்பட்டுள்ளது. இணையதளமே புதிய எண்ணைக் காட்டும் வரை இந்தத் தரவு ₹1,000ஐ வைத்திருக்கிறது.',
     ),
     caution: tx(
-      'Also excluded: income-tax payers, many government and public-sector families, people who own a car or similar four-wheeler, and families already on a social security pension. The income and land proofs are not attached with the application. The office checks them.',
-      'மேலும் விலக்கு: வருமான வரி செலுத்துவோர், பல அரசு மற்றும் பொதுத் துறைக் குடும்பங்கள், கார் போன்ற நான்கு சக்கர வாகனம் வைத்திருப்போர், ஏற்கெனவே சமூகப் பாதுகாப்பு ஓய்வூதியம் பெறும் குடும்பங்கள். வருமான மற்றும் நிலச் சான்றை விண்ணப்பத்துடன் இணைக்க வேண்டியதில்லை. அலுவலகம் பார்க்கும்.',
+      'Also excluded: income-tax payers, many government and public-sector families, people who own a car or similar four-wheeler, and families already on a social security pension, except as described above. A family with a member on a disability maintenance allowance from the Differently Abled Welfare Department can still apply. The income and land proofs are not attached with the application. The office checks them.',
+      'மேலும் விலக்கு: வருமான வரி செலுத்துவோர், பல அரசு மற்றும் பொதுத் துறைக் குடும்பங்கள், கார் போன்ற நான்கு சக்கர வாகனம் வைத்திருப்போர், மேலே சொன்ன விதிவிலக்கு தவிர ஏற்கெனவே சமூகப் பாதுகாப்பு ஓய்வூதியம் பெறும் குடும்பங்கள். மாற்றுத்திறனாளிகள் நலத் துறையின் பராமரிப்பு உதவித்தொகை பெறும் உறுப்பினர் உள்ள குடும்பம் விண்ணப்பிக்கலாம். வருமான மற்றும் நிலச் சான்றை விண்ணப்பத்துடன் இணைக்க வேண்டியதில்லை. அலுவலகம் பார்க்கும்.',
     ),
   }),
   scheme({
