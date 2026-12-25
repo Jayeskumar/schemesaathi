@@ -8,20 +8,10 @@ import { matchSchemes } from './engine/match';
 import { decodeShare, encodeShare } from './engine/shareCode';
 import type { Answers } from './engine/types';
 import { copy as ui, t } from './i18n';
-import { configureAmplify } from './lib/configure';
 import { forgetProfile, loadProfiles, rememberProfile, type SavedProfile } from './lib/profiles';
 import { ErrorBoundary } from './components/ErrorBoundary';
 import { Questions } from './components/Questions';
 import { Results } from './components/Results';
-
-type CloudModule = typeof import('./lib/cloud');
-
-function authErrorName(error: unknown): string {
-  if (error && typeof error === 'object' && 'name' in error) return String(error.name);
-  return 'Unknown';
-}
-type CloudState = 'checking' | 'local' | 'ready' | 'remote' | 'sync-failed';
-type AuthMode = 'signin' | 'signup' | 'confirm';
 
 const bundled = new Map(schemes.map((scheme) => [scheme.id, scheme]));
 
@@ -47,18 +37,9 @@ function Shell() {
   const [draft, setDraft] = useState<Draft>(emptyDraft);
   const [answers, setAnswers] = useState<Answers | null>(null);
   const [errors, setErrors] = useState<FieldError[]>([]);
-  const [copy, setCopy] = useState<Map<string, Scheme>>(bundled);
-  const [cloudState, setCloudState] = useState<CloudState>('checking');
-  const [cloud, setCloud] = useState<CloudModule | null>(null);
-  const [email, setEmail] = useState<string | null>(null);
-  const [editor, setEditor] = useState(false);
+  const [copy] = useState<Map<string, Scheme>>(bundled);
   const [profiles, setProfiles] = useState<SavedProfile[]>([]);
   const [notice, setNotice] = useState<string | null>(null);
-  const [authMode, setAuthMode] = useState<AuthMode>('signin');
-  const [authEmail, setAuthEmail] = useState('');
-  const [password, setPassword] = useState('');
-  const [code, setCode] = useState('');
-  const [authError, setAuthError] = useState<string | null>(null);
 
   useEffect(() => {
     window.scrollTo(0, 0);
@@ -86,33 +67,6 @@ function Shell() {
         setScreen('results');
       }
     }
-  }, []);
-
-  useEffect(() => {
-    let cancel = false;
-    void (async () => {
-      const configured = await configureAmplify();
-      if (!configured || cancel) {
-        setCloudState('local');
-        return;
-      }
-      const module = await import('./lib/cloud');
-      if (cancel) return;
-      setCloud(module);
-      const current = await module.currentEmail();
-      if (!cancel) setEmail(current);
-      if (current) {
-        const groups = await module.currentGroups();
-        if (!cancel) setEditor(groups.includes('catalog-editors'));
-      }
-      const remote = await module.loadRemoteCopy();
-      if (cancel) return;
-      setCopy(remote.copy);
-      setCloudState(remote.error ? 'sync-failed' : remote.overridden > 0 ? 'remote' : 'ready');
-    })();
-    return () => {
-      cancel = true;
-    };
   }, []);
 
   const report = useMemo(() => (answers ? matchSchemes(answers) : null), [answers]);
@@ -164,105 +118,19 @@ function Shell() {
   function save(label: string) {
     if (!answers) return;
     try {
-      const saved = rememberProfile({
+      rememberProfile({
         label: label || (locale === 'ta' ? 'குடும்பம்' : 'Family'),
         locale,
         answers,
       });
       setProfiles(loadProfiles());
       setNotice(t(locale, ui.saved));
-      if (cloud && email) {
-        void cloud
-          .saveRemoteProfile({
-            label: saved.label,
-            locale,
-            answersJson: JSON.stringify(answers),
-            shareCode: saved.shareCode,
-          })
-          .then((result) => {
-            if (!result.ok) setNotice(result.message);
-          });
-      }
     } catch {
       setNotice(t(locale, ui.authErrors.NetworkError));
     }
   }
 
-  async function refreshSession(module: CloudModule) {
-    const current = await module.currentEmail();
-    setEmail(current);
-    if (current) setEditor((await module.currentGroups()).includes('catalog-editors'));
-  }
-
-  async function submitAuth() {
-    if (!cloud) return;
-    setAuthError(null);
-    if (!authEmail.includes('@') || password.length < 8) {
-      setAuthError(t(locale, ui.authErrors.empty));
-      return;
-    }
-    try {
-      const auth = await import('aws-amplify/auth');
-      if (authMode === 'signup') {
-        await auth.signUp({
-          username: authEmail.trim(),
-          password,
-          options: { userAttributes: { email: authEmail.trim() } },
-        });
-        setAuthMode('confirm');
-        return;
-      }
-      if (authMode === 'confirm') {
-        if (!code.trim()) {
-          setAuthError(t(locale, ui.authErrors.CodeMismatchException));
-          return;
-        }
-        await auth.confirmSignUp({ username: authEmail.trim(), confirmationCode: code.trim() });
-        await auth.signIn({ username: authEmail.trim(), password });
-        await refreshSession(cloud);
-        setPassword('');
-        setCode('');
-        return;
-      }
-      const signed = await auth.signIn({ username: authEmail.trim(), password });
-      if (signed.nextStep.signInStep === 'CONFIRM_SIGN_UP') {
-        setAuthMode('confirm');
-        return;
-      }
-      await refreshSession(cloud);
-      setPassword('');
-    } catch (error) {
-      const name = authErrorName(error);
-      const known = ui.authErrors[name as keyof typeof ui.authErrors];
-      setAuthError(t(locale, known ?? ui.authErrors.unknown));
-    }
-  }
-
-  async function signOut() {
-    if (!cloud) return;
-    const auth = await import('aws-amplify/auth');
-    await auth.signOut();
-    setEmail(null);
-    setEditor(false);
-  }
-
-  async function publish() {
-    if (!cloud) return;
-    const result = await cloud.publishCatalog();
-    setNotice(result.ok ? `${t(locale, ui.published)} (${result.count})` : result.message);
-    if (result.ok) {
-      const remote = await cloud.loadRemoteCopy();
-      setCopy(remote.copy);
-      setCloudState(remote.overridden > 0 ? 'remote' : 'ready');
-    }
-  }
-
-  const banner =
-    cloudState === 'sync-failed'
-      ? t(locale, ui.remoteError)
-      : cloudState === 'remote'
-        ? t(locale, ui.remoteBanner)
-        : t(locale, ui.localBanner);
+  const banner = t(locale, ui.localBanner);
 
   return (
     <>
@@ -386,62 +254,7 @@ function Shell() {
           >
             <div className="stack" style={{ marginTop: '1rem' }}>
               <h3>{t(locale, ui.account)}</h3>
-              <p className="hint">{t(locale, cloud ? ui.accountBody : ui.accountOff)}</p>
-              {email && (
-                <p>
-                  {t(locale, ui.signedIn)}: {email}
-                </p>
-              )}
-              {cloud && !email && (
-                <>
-                  {authError && (
-                    <p className="alert" role="alert">
-                      {authError}
-                    </p>
-                  )}
-                  <label className="field">
-                    {t(locale, ui.email)}
-                    <input type="email" autoComplete="email" value={authEmail} onChange={(event) => setAuthEmail(event.target.value)} />
-                  </label>
-                  <label className="field">
-                    {t(locale, ui.password)}
-                    <input
-                      type="password"
-                      autoComplete={authMode === 'signin' ? 'current-password' : 'new-password'}
-                      value={password}
-                      onChange={(event) => setPassword(event.target.value)}
-                    />
-                    <span className="hint">{t(locale, ui.passwordHint)}</span>
-                  </label>
-                  {authMode === 'confirm' && (
-                    <label className="field">
-                      {t(locale, ui.code)}
-                      <input value={code} inputMode="numeric" onChange={(event) => setCode(event.target.value)} />
-                    </label>
-                  )}
-                  <button className="secondary" type="button" onClick={() => void submitAuth()}>
-                    {t(locale, authMode === 'signin' ? ui.enter : authMode === 'signup' ? ui.create : ui.confirmCode)}
-                  </button>
-                  <button
-                    className="ghost"
-                    type="button"
-                    onClick={() => setAuthMode(authMode === 'signin' ? 'signup' : 'signin')}
-                  >
-                    {t(locale, authMode === 'signin' ? ui.needAccount : ui.haveAccount)}
-                  </button>
-                </>
-              )}
-              {cloud && email && (
-                <button className="ghost" type="button" onClick={() => void signOut()}>
-                  {t(locale, ui.signOut)}
-                </button>
-              )}
-              {editor && (
-                <button className="secondary" type="button" onClick={() => void publish()}>
-                  {t(locale, ui.publish)}
-                </button>
-              )}
-              {cloud && email && !editor && <p className="fine">{t(locale, ui.editorOnly)}</p>}
+              <p className="hint">{t(locale, ui.accountOff)}</p>
             </div>
           </Results>
         )}
