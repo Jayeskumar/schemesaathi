@@ -261,6 +261,10 @@ export const copy = {
     disability: tx('Choose one, even if the answer is no.', 'பதில் இல்லை என்றாலும் ஒன்றைத் தேர்ந்தெடுங்கள்.'),
     ration: tx('Choose the ration card the family has.', 'குடும்பத்திடம் உள்ள அட்டையைத் தேர்ந்தெடுங்கள்.'),
   },
+  offline: tx(
+    'No internet right now. Questions, results and the paper checklist still work; the account and the counts wait for the signal.',
+    'இப்போது இணையம் இல்லை. கேள்விகள், முடிவுகள், ஆவணப் பட்டியல் வேலை செய்யும்; கணக்கும் எண்ணிக்கையும் இணையம் வரும்வரை காத்திருக்கும்.',
+  ),
   impactLink: tx('How much it is used', 'எவ்வளவு பயன்படுகிறது'),
   impactTitle: tx('How much SchemeSaathi is used', 'திட்டத் துணை எவ்வளவு பயன்படுகிறது'),
   impactIntro: tx(

@@ -1,0 +1,14 @@
+{
+  "name": "திட்டத் துணை · SchemeSaathi",
+  "short_name": "திட்டத் துணை",
+  "description": "Find Tamil Nadu and central welfare schemes a family may claim, with official links and a paper checklist. Not a government site.",
+  "lang": "ta",
+  "dir": "ltr",
+  "start_url": "/",
+  "scope": "/",
+  "display": "standalone",
+  "background_color": "#f3ecdf",
+  "theme_color": "#12352c",
+  "categories": ["government", "utilities"],
+  "icons": [{ "src": "/favicon.svg", "sizes": "any", "type": "image/svg+xml", "purpose": "any" }]
+}

@@ -50,6 +50,20 @@ function readStoredLocale(): Locale {
   }
 }
 
+function useOnline(): boolean {
+  const [online, setOnline] = useState(() => navigator.onLine);
+  useEffect(() => {
+    const update = () => setOnline(navigator.onLine);
+    window.addEventListener('online', update);
+    window.addEventListener('offline', update);
+    return () => {
+      window.removeEventListener('online', update);
+      window.removeEventListener('offline', update);
+    };
+  }, []);
+  return online;
+}
+
 function Shell() {
   const [locale, setLocale] = useState<Locale>(readStoredLocale);
   const [large, setLarge] = useState(() => {
@@ -73,6 +87,7 @@ function Shell() {
   const [notice, setNotice] = useState<string | null>(null);
   const [questionsNote, setQuestionsNote] = useState<string | null>(null);
   const account = useAccount();
+  const online = useOnline();
 
   useEffect(() => {
     window.scrollTo(0, 0);
@@ -255,6 +270,11 @@ function Shell() {
         </div>
       </header>
       <main id="main" className="wrap">
+        {!online && (
+          <p className="banner offline no-print" role="status">
+            {t(locale, ui.offline)}
+          </p>
+        )}
         {screen === 'welcome' && (
           <section className="hero">
             <h2>{t(locale, ui.welcomeTitle)}</h2>
