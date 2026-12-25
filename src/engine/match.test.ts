@@ -93,6 +93,21 @@ describe('her daughter', () => {
     expect(all).toContain('post-matric-sc');
   });
 
+  it('keeps ST and OBC pre-matric scholarships to classes 9 and 10, as the guidelines say', () => {
+    for (const category of ['st', 'obc'] as const) {
+      const id = `pre-matric-${category}`;
+      expect(matchIds(matchSchemes({ ...selviDaughter, category }))).toContain(id);
+      expect(matchIds(matchSchemes({ ...selviDaughter, category, student: 'school-1-8', age: 12 }))).not.toContain(id);
+    }
+  });
+
+  it('offers the disability scholarship from class 9 onwards, not in classes 1 to 8', () => {
+    const disabled = { ...selviDaughter, disability: '40' as const };
+    expect(matchIds(matchSchemes(disabled))).toContain('disability-scholarship');
+    expect(matchIds(matchSchemes({ ...disabled, student: 'college', age: 19 }))).toContain('disability-scholarship');
+    expect(matchIds(matchSchemes({ ...disabled, student: 'school-1-8', age: 12 }))).not.toContain('disability-scholarship');
+  });
+
   it('does not check caste scholarships when community is skipped', () => {
     const report = matchSchemes({ ...selviDaughter, category: 'unknown' });
     expect(matchIds(report)).not.toContain('post-matric-sc');

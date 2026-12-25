@@ -526,21 +526,23 @@ export function matchSchemes(answers: Answers): MatchReport {
   const schoolOrCollege: StudentStatus[] = ['school-9-12', 'college'];
   scholarship(bag, 'pre-matric-sc', answers, ['school-9-12'], 'sc');
   scholarship(bag, 'post-matric-sc', answers, schoolOrCollege, 'sc');
-  scholarship(bag, 'pre-matric-st', answers, ['school-1-8', 'school-9-12'], 'st');
+  // Pre-matric ST and PM YASASVI pre-matric OBC guidelines cover classes 9 and 10 only.
+  scholarship(bag, 'pre-matric-st', answers, ['school-9-12'], 'st');
   scholarship(bag, 'post-matric-st', answers, schoolOrCollege, 'st');
-  scholarship(bag, 'pre-matric-obc', answers, ['school-1-8', 'school-9-12'], 'obc');
+  scholarship(bag, 'pre-matric-obc', answers, ['school-9-12'], 'obc');
   scholarship(bag, 'post-matric-obc', answers, schoolOrCollege, 'obc');
 
-  if (student !== 'none' && answers.disability !== 'none' && incomeFit(incomeBand, '2.5') !== 'no') {
+  // DEPwD pre-matric starts at class 9; post-matric runs from class 11 to postgraduate study.
+  if (student !== 'none' && student !== 'school-1-8' && answers.disability !== 'none' && incomeFit(incomeBand, '2.5') !== 'no') {
     add(
       bag,
       'disability-scholarship',
       'possible',
-      [tx('A student, and disability was not answered as “no”.', 'ஒரு மாணவர். மாற்றுத்திறன் “இல்லை” என்று பதிலளிக்கப்படவில்லை.')],
+      [tx('A student in class 9 or above, and disability was not answered as “no”.', '9ஆம் வகுப்பு அல்லது அதற்கு மேல் படிக்கும் மாணவர். மாற்றுத்திறன் “இல்லை” என்று பதிலளிக்கப்படவில்லை.')],
       [
         tx(
-          'Take the government disability certificate to the scholarship portal. Community scholarships, if any, are separate applications.',
-          'அரசு மாற்றுத்திறன் சான்றை உதவித்தொகை இணையதளத்துக்கு எடுத்துச் செல்லுங்கள். சமூக உதவித்தொகைகள் இருந்தால் அவை தனி விண்ணப்பங்கள்.',
+          'Take the government disability certificate, at least 40%, to the scholarship portal. It cannot be held with another scholarship or stipend, so choose the one that pays more.',
+          'குறைந்தது 40% உள்ள அரசு மாற்றுத்திறன் சான்றை உதவித்தொகை இணையதளத்துக்கு எடுத்துச் செல்லுங்கள். இதை வேறு உதவித்தொகை அல்லது உதவிப்படியுடன் சேர்த்துப் பெற முடியாது. அதிகம் தரும் ஒன்றைத் தேர்ந்தெடுங்கள்.',
         ),
       ],
     );
