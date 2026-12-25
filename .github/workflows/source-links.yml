@@ -1,0 +1,45 @@
+# Weekly check that every scheme's official and source link still answers.
+# Free on a public repository; touches no AWS resource. When a link is clearly
+# broken (404, 410, unknown host) it opens one issue, or comments on the open
+# one, so a volunteer can check the department's site and fix the data.
+name: Source links
+
+on:
+  schedule:
+    - cron: '30 3 * * 1' # Mondays 09:00 IST
+  workflow_dispatch:
+
+permissions:
+  contents: read
+  issues: write
+
+jobs:
+  check:
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 24
+          cache: npm
+      - run: npm ci
+      - run: npm run build
+      - id: links
+        run: node scripts/check-source-links.mjs
+        continue-on-error: true
+        env:
+          LINK_REPORT: link-report.md
+      - run: cat link-report.md >> "$GITHUB_STEP_SUMMARY"
+      - name: Report broken links
+        if: steps.links.outcome == 'failure'
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          number=$(gh issue list --label source-links --state open --json number --jq '.[0].number')
+          if [ -n "$number" ]; then
+            gh issue comment "$number" --body-file link-report.md
+          else
+            gh label create source-links --color B60205 --description "Official link check" 2>/dev/null || true
+            gh issue create --title "Broken official links" --label source-links --body-file link-report.md
+          fi

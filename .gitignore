@@ -13,3 +13,4 @@ test-results/
 .secrets/
 amplify.local.json
 /.amplify/
+link-report.md
