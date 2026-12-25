@@ -208,21 +208,25 @@ export const healthSchemes = [
     benefitKind: 'cash',
     government: 'central',
     headline: tx(
-      'A cash incentive for giving birth in a health facility',
-      'சுகாதார நிலையத்தில் பிரசவித்தால் ஒரு பண ஊக்கத்தொகை',
+      '₹700 in a village or ₹600 in a town for giving birth in a government hospital',
+      'அரசு மருத்துவமனையில் பிரசவித்தால் கிராமத்தில் ₹700, நகரத்தில் ₹600',
     ),
     summary: tx(
-      'A central scheme that pays a defined amount after an institutional delivery. Tamil Nadu is treated as a high-performing state, so the central amount is the smaller one.',
-      'நிறுவனப் பிரசவத்துக்குப் பின் நிர்ணயித்த தொகை தரும் மத்திய திட்டம். தமிழ்நாடு உயர் செயல்திறன் மாநிலமாகக் கருதப்படுவதால் மத்தியத் தொகை சிறியது.',
+      'A central scheme that pays a cash incentive to eligible mothers who give birth in a government health institution. In Tamil Nadu it is paid in addition to the state maternity benefit.',
+      'அரசு சுகாதார நிறுவனத்தில் பிரசவிக்கும் தகுதியான தாய்மார்களுக்குப் பண ஊக்கத்தொகை தரும் மத்திய திட்டம். தமிழ்நாட்டில் இது மாநில மகப்பேறு உதவிக்குக் கூடுதலாக வழங்கப்படும்.',
     ),
     plain: tx(
-      'If the birth is in a government facility, ask the nurse whether a Janani Suraksha amount is still paid on top of the state maternity benefit. This app does not print a rupee figure for it, because the state payment may already cover it.',
-      'பிரசவம் அரசு நிலையத்தில் நடந்தால், மாநில மகப்பேறு தொகைக்கு மேல் ஜனனி சுரக்ஷா பணம் தனியாக வருமா என்று செவிலியரிடம் கேளுங்கள். மாநிலத் தொகை அதை ஏற்கெனவே உள்ளடக்கியிருக்கலாம் என்பதால் இந்தச் செயலி அதற்கு ஒரு ரூபாய் எண்ணைப் போடவில்லை.',
+      'If the birth is in a government hospital or health centre, an eligible mother gets ₹700 in a rural area or ₹600 in an urban area, soon after delivery or before going home. Tamil Nadu pays this in addition to the Muthulakshmi Reddy maternity benefit. Ask the nurse whether you are eligible.',
+      'பிரசவம் அரசு மருத்துவமனை அல்லது சுகாதார நிலையத்தில் நடந்தால், தகுதியான தாய்க்குக் கிராமப் பகுதியில் ₹700, நகரப் பகுதியில் ₹600 கிடைக்கும். பிரசவம் முடிந்தவுடன் அல்லது வீட்டுக்கு அனுப்பும் முன் தரப்படும். தமிழ்நாட்டில் இது முத்துலட்சுமி ரெட்டி மகப்பேறு உதவிக்குக் கூடுதலாக வழங்கப்படும். நீங்கள் தகுதியானவரா என்று செவிலியரிடம் கேளுங்கள்.',
     ),
     benefits: [
       tx(
-        'A one-time incentive after delivery in a health facility. The amount depends on the state’s category in the national guidelines.',
-        'சுகாதார நிலையப் பிரசவத்துக்குப் பின் ஒரு முறை ஊக்கத்தொகை. தொகை தேசிய வழிகாட்டுதலில் மாநிலத்தின் பிரிவைப் பொறுத்தது.',
+        '₹700 for a mother in a rural area and ₹600 in an urban area, for a birth in a government health institution, paid right after delivery or before discharge.',
+        'அரசு சுகாதார நிறுவனத்தில் பிரசவித்தால், கிராமப் பகுதித் தாய்க்கு ₹700, நகரப் பகுதித் தாய்க்கு ₹600. பிரசவம் முடிந்தவுடன் அல்லது மருத்துவமனையிலிருந்து அனுப்பும் முன் தரப்படும்.',
+      ),
+      tx(
+        'This is in addition to the Dr. Muthulakshmi Reddy Maternity Benefit.',
+        'இது டாக்டர் முத்துலட்சுமி ரெட்டி மகப்பேறு உதவிக்குக் கூடுதல்.',
       ),
     ],
     documents: [docs.aadhaar, docs.bank],
@@ -231,15 +235,15 @@ export const healthSchemes = [
       'The nurse at the government hospital or primary health centre where the birth is registered.',
       'பிரசவம் பதிவாகும் அரசு மருத்துவமனை அல்லது ஆரம்ப சுகாதார நிலைய செவிலியர்.',
     ),
-    sourceUrl: 'https://nhm.gov.in/',
+    sourceUrl: 'https://cms.tn.gov.in/cms_migrated/document/docfiles/hfw_e_pn_2026_27.pdf',
     sourceLabel: tx(
-      'National Health Mission. The rupee amount is left unmarked here on purpose.',
-      'தேசிய சுகாதார இயக்கம். ரூபாய் தொகை இங்கே வேண்டுமென்றே எழுதப்படவில்லை.',
+      'Tamil Nadu Health and Family Welfare Department, Policy Note 2026-27, section 3.8.2',
+      'தமிழ்நாடு மக்கள் நல்வாழ்வு மற்றும் குடும்ப நலத் துறை, கொள்கைக் குறிப்பு 2026-27, பிரிவு 3.8.2',
     ),
     certainty: 'partial',
     uncertainty: tx(
-      'Confirm whether any separate amount is payable in Tamil Nadu this year. Do not budget for a figure this app does not show.',
-      'இந்த ஆண்டு தமிழ்நாட்டில் தனித் தொகை வருமா என்று உறுதி செய்யுங்கள். இந்தச் செயலி காட்டாத எண்ணைக் கணக்கில் வைத்துக் கொள்ள வேண்டாம்.',
+      'The amounts are from the 2026-27 state policy note. Who counts as eligible is set by the national guidelines, so ask the nurse.',
+      'தொகைகள் 2026-27 மாநிலக் கொள்கைக் குறிப்பிலிருந்து. யார் தகுதியானவர் என்பது தேசிய வழிகாட்டுதலில் உள்ளது. அதனால் செவிலியரிடம் கேளுங்கள்.',
     ),
   }),
   scheme({

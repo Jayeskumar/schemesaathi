@@ -354,8 +354,8 @@ export function matchSchemes(answers: Answers): MatchReport {
       [tx('An institutional delivery can qualify for Janani Suraksha.', 'சுகாதார நிலையப் பிரசவம் ஜனனி சுரக்ஷாவுக்குத் தகுதி தரலாம்.')],
       [
         tx(
-          'No rupee figure is shown. Ask the nurse whether anything is paid separately from the state maternity benefit.',
-          'ரூபாய் எண் காட்டப்படவில்லை. மாநில மகப்பேறு உதவியிலிருந்து தனியாக ஏதாவது தரப்படுகிறதா என்று செவிலியரிடம் கேளுங்கள்.',
+          'For a birth in a government hospital: ₹700 in a rural area or ₹600 in an urban area. Tamil Nadu pays it in addition to the state maternity benefit. Ask the nurse whether you are eligible.',
+          'அரசு மருத்துவமனையில் பிரசவித்தால்: கிராமப் பகுதியில் ₹700, நகரப் பகுதியில் ₹600. தமிழ்நாட்டில் இது மாநில மகப்பேறு உதவிக்குக் கூடுதலாக வழங்கப்படும். நீங்கள் தகுதியானவரா என்று செவிலியரிடம் கேளுங்கள்.',
         ),
       ],
     );

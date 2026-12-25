@@ -169,6 +169,23 @@ describe('edges', () => {
     expect(all).toContain('oap');
   });
 
+  it('states the 2026-27 maternity figures: JSY ₹700/₹600 on top, MRMBS ₹8,000 for a third child', () => {
+    const report = matchSchemes(
+      withAnswers({ age: 26, gender: 'woman', occupation: 'homemaker', flags: { pregnant: true, widow: false } }),
+    );
+    const byId = (id: string) => report.matches.find((item) => item.scheme.id === id);
+    const jsy = byId('jsy');
+    const mrmbs = byId('mrmbs');
+    expect(jsy).toBeDefined();
+    expect(mrmbs?.level).toBe('likely');
+    const jsyText = [jsy!.scheme.plain.en, ...jsy!.caveats.map((line) => line.en)].join(' ');
+    expect(jsyText).toContain('₹700');
+    expect(jsyText).toContain('₹600');
+    expect(jsyText).not.toContain('No rupee figure');
+    expect(mrmbs!.caveats.map((line) => line.en).join(' ')).toContain('₹8,000');
+    expect(mrmbs!.scheme.certainty).toBe('cited');
+  });
+
   it('shows Magalir Urimai for a woman who is not on a pension', () => {
     const likely = matchIds(
       matchSchemes(
