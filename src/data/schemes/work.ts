@@ -355,12 +355,12 @@ export const workSchemes = [
       ),
     ],
     documents: [docs.aadhaar, docs.bank],
-    applyUrl: 'https://www.npscra.nsdl.co.in/',
+    applyUrl: 'https://www.npscra.proteantech.in/',
     whereToGo: tx(
       'A bank branch or India Post. Ask for the contribution chart for your age.',
       'வங்கிக் கிளை அல்லது இந்திய அஞ்சல். உங்கள் வயதுக்கான பங்களிப்பு அட்டவணையைக் கேளுங்கள்.',
     ),
-    sourceUrl: 'https://www.npscra.nsdl.co.in/',
+    sourceUrl: 'https://www.npscra.proteantech.in/',
     sourceLabel: tx(
       'National Pension System / Atal Pension Yojana',
       'தேசிய ஓய்வூதிய அமைப்பு / அடல் ஓய்வூதிய யோஜனா',
