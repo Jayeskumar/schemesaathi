@@ -1,7 +1,6 @@
 node_modules/
 dist/
-.amplify/
-amplify_outputs.json
+dist-ssr/
 .env
 .env.*
 *.local
@@ -9,3 +8,8 @@ amplify_outputs.json
 coverage/
 playwright-report/
 test-results/
+
+# Amplify Gen 3: machine-local state, local secrets, adapter build output
+.secrets/
+amplify.local.json
+/.amplify/

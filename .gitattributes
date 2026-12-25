@@ -1,0 +1,4 @@
+# Applied migrations are recorded by sha256 checksum. Keep them LF on every
+# machine, so a deploy uploaded from Windows and one built from git agree.
+*.sql text eol=lf
+amplify.jsonc text eol=lf

@@ -1,0 +1,21 @@
+{
+  "name": "schemesaathi",
+  "deploy": {
+    "install": "npm ci",
+    "build": "npm run build",
+    "output_directory": "dist"
+  },
+  "backend": {
+    "auth": {
+      "appName": "SchemeSaathi",
+      "emailAndPassword": {
+        "enabled": true,
+        "requireEmailVerification": true
+      }
+    }
+  },
+  "env": {
+    "preview": {},
+    "production": {}
+  }
+}
