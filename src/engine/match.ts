@@ -642,8 +642,8 @@ export function matchSchemes(answers: Answers): MatchReport {
       [tx('An adult woman in a lower-income household.', 'குறைந்த வருமானக் குடும்பத்தில் ஒரு வயது வந்த பெண்.')],
       [
         tx(
-          'Only if the household does not already have an LPG connection. The connection is the benefit. A refill is not promised free.',
-          'குடும்பத்திடம் ஏற்கெனவே எல்பிஜி இணைப்பு இல்லை என்றால் மட்டும். இணைப்பே பலன். நிரப்பு இலவசம் என்று வாக்களிக்கப்படவில்லை.',
+          'Only if the household does not already have an LPG connection. The connection comes with a free first refill and stove. Later refills are paid.',
+          'குடும்பத்திடம் ஏற்கெனவே எல்பிஜி இணைப்பு இல்லை என்றால் மட்டும். இணைப்புடன் முதல் நிரப்பும் அடுப்பும் இலவசம். பிந்தைய நிரப்புகளுக்குப் பணம் கட்ட வேண்டும்.',
         ),
       ],
     );

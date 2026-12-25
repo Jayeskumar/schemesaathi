@@ -203,6 +203,14 @@ describe('edges', () => {
     expect(mrmbs!.scheme.certainty).toBe('cited');
   });
 
+  it('says the Ujjwala connection includes the free first refill and stove', () => {
+    const ujjwala = matchSchemes(selvi).matches.find((item) => item.scheme.id === 'ujjwala');
+    expect(ujjwala).toBeDefined();
+    const text = [ujjwala!.scheme.plain.en, ...ujjwala!.scheme.benefits.map((line) => line.en), ...ujjwala!.caveats.map((line) => line.en)].join(' ');
+    expect(text).toContain('free first refill');
+    expect(text).not.toContain('A refill is not promised free');
+  });
+
   it('shows Magalir Urimai for a woman who is not on a pension', () => {
     const likely = matchIds(
       matchSchemes(

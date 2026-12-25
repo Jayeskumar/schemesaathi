@@ -233,21 +233,25 @@ export const workSchemes = [
     benefitKind: 'cash',
     government: 'central',
     headline: tx(
-      'A deposit-free LPG connection for an adult woman',
-      'வயது வந்த பெண்ணுக்கு வைப்பு இல்லாத எல்பிஜி இணைப்பு',
+      'A deposit-free LPG connection, with a free first refill and stove, for an adult woman',
+      'வயது வந்த பெண்ணுக்கு வைப்பு இல்லாத எல்பிஜி இணைப்பு, இலவச முதல் நிரப்பு மற்றும் அடுப்புடன்',
     ),
     summary: tx(
       'A cooking-gas connection in a woman’s name for a poor household that does not already have one.',
       'ஏற்கெனவே இணைப்பு இல்லாத ஏழைக் குடும்பத்தில் பெண்ணின் பெயரில் சமையல் எரிவாயு இணைப்பு.',
     ),
     plain: tx(
-      'If the family has no gas connection, an adult woman can ask the gas agency for an Ujjwala connection. The connection is the benefit. Refills are a separate cost. Do not pay a person outside the agency to “arrange” it.',
-      'குடும்பத்திடம் எரிவாயு இணைப்பு இல்லை என்றால், வயது வந்த பெண் எரிவாயு நிறுவனத்தில் உஜ்ஜ்வலா இணைப்பு கேட்கலாம். இணைப்பே பலன். மீண்டும் நிரப்புவது தனிச் செலவு. அதை “ஏற்பாடு செய்ய” நிறுவனத்துக்கு வெளியே ஒருவரிடம் பணம் கொடுக்க வேண்டாம்.',
+      'If the family has no gas connection, an adult woman can ask the gas agency for an Ujjwala connection. The connection comes with a free first refill and a free stove. Later refills are paid for. Do not pay a person outside the agency to “arrange” it.',
+      'குடும்பத்திடம் எரிவாயு இணைப்பு இல்லை என்றால், வயது வந்த பெண் எரிவாயு நிறுவனத்தில் உஜ்ஜ்வலா இணைப்பு கேட்கலாம். இணைப்புடன் முதல் நிரப்பும் அடுப்பும் இலவசம். அதற்குப் பிறகு நிரப்புகளுக்குப் பணம் கட்ட வேண்டும். அதை “ஏற்பாடு செய்ய” நிறுவனத்துக்கு வெளியே ஒருவரிடம் பணம் கொடுக்க வேண்டாம்.',
     ),
     benefits: [
       tx(
         'A deposit-free LPG connection issued in the name of an adult woman from an eligible household.',
         'தகுதியான குடும்பத்தின் வயது வந்த பெண்ணின் பெயரில் வைப்பு இல்லாத எல்பிஜி இணைப்பு.',
+      ),
+      tx(
+        'The first LPG refill and a stove (hotplate), both free, given with the connection by the oil companies.',
+        'இணைப்புடன் எண்ணெய் நிறுவனங்கள் தரும் முதல் எல்பிஜி நிரப்பும் அடுப்பும் (ஹாட்பிளேட்), இரண்டும் இலவசம்.',
       ),
     ],
     documents: [docs.aadhaar, docs.ration, docs.bank, docs.photo, docs.residence],
@@ -260,8 +264,8 @@ export const workSchemes = [
     sourceLabel: tx('Pradhan Mantri Ujjwala Yojana portal', 'பிரதான் மந்திரி உஜ்ஜ்வலா யோஜனா இணையதளம்'),
     certainty: 'partial',
     uncertainty: tx(
-      'Refill subsidies have changed over the years. This card claims the connection, and it does not promise a free refill.',
-      'நிரப்பு மானியங்கள் ஆண்டுகளாக மாறியுள்ளன. இந்த அட்டை இணைப்பையே சொல்கிறது. இலவச நிரப்பை வாக்குறுதி அளிக்கவில்லை.',
+      'Refill subsidies after the first refill have changed over the years. This card does not promise a subsidy on later refills.',
+      'முதல் நிரப்புக்குப் பிந்தைய நிரப்பு மானியங்கள் ஆண்டுகளாக மாறியுள்ளன. பிந்தைய நிரப்புகளுக்கு மானியத்தை இந்த அட்டை வாக்குறுதி அளிக்கவில்லை.',
     ),
   }),
   scheme({
