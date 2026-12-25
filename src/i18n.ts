@@ -299,8 +299,8 @@ export const copy = {
   },
   counting: tx('Add this phone\'s visits to the counts', 'இந்தத் தொலைபேசியின் பயன்பாட்டை எண்ணிக்கையில் சேர்'),
   countingHint: tx(
-    'Only the screen or click, the district on the results screen, and the date are sent.',
-    'திரை அல்லது சொடுக்கு, முடிவுத் திரையில் மாவட்டம், தேதி மட்டுமே அனுப்பப்படும்.',
+    'Only the screen or click, the scheme it was about, the district on the results screen, and the date are sent. Never your answers.',
+    'திரை அல்லது சொடுக்கு, அது எந்தத் திட்டம், முடிவுத் திரையில் மாவட்டம், தேதி மட்டுமே அனுப்பப்படும். உங்கள் பதில்கள் ஒருபோதும் இல்லை.',
   ),
   countingBrowser: tx(
     'Your browser asks sites not to track, so this phone is never counted.',
